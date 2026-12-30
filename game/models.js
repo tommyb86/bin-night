@@ -1,7 +1,7 @@
 // Everything with a shape: the ibis, people, food, junk, bins, trees and the hand-built landmarks.
 import * as THREE from 'three';
-import { Mesher, U } from './city.js?v=69';
-import { shapes as flora } from './flora.js?v=69';
+import { Mesher, U } from './city.js?v=70';
+import { shapes as flora } from './flora.js?v=70';
 const C = h => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const lam = (o = {}) => new THREE.MeshLambertMaterial({ vertexColors: true, ...o });
 // A colour for each copy in a batch, kept the way the crowd keeps its shirts. three's own way (instanceColor) is what the cars were using when they went black on a phone. The batch needs a shape to itself, and everything using the material must be tinted
@@ -92,7 +92,7 @@ export function makeCrowd(max) {
   const patch = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP,aR;attribute vec4 iA;attribute vec3 iS,iK,iPn,iH;
       void bend(inout vec3 p,inout vec3 n){float a=0.;vec3 o=vec3(0.);
         if(aP>.5&&aP<2.5){float s=aP<1.5?1.:-1.;a=sin(iA.x)*s*iA.y*.75-iA.w*1.45;o=vec3(0.,.86,0.);}
-        else if(aP>2.5){float s=aP<3.5?1.:-1.;a=-sin(iA.x)*s*iA.y*.6-(s>0.?iA.z:max(0.,iA.z-1.))*1.35;o=vec3(0.,1.36,0.);}
+        else if(aP>2.5){float s=aP<3.5?1.:-1.;a=-sin(iA.x)*s*iA.y*.6*(s>0.?1.-min(iA.z,1.):1.)-(s>0.?iA.z:max(0.,iA.z-1.))*1.35;o=vec3(0.,1.36,0.);}
         float c=cos(a),d=sin(a);vec3 q=p-o;p=vec3(q.x,q.y*c-q.z*d,q.y*d+q.z*c)+o;n=vec3(n.x,n.y*c-n.z*d,n.y*d+n.z*c);}`)
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(normal);vec3 pq=position;bend(pq,objectNormal);').replace('#include <begin_vertex>', 'vec3 transformed=position;{vec3 nn=vec3(0.,1.,0.);bend(transformed,nn);transformed.y+=abs(cos(iA.x))*.035*iA.y-iA.w*.42;}')
       .replace('#include <color_vertex>', 'vColor=aR<.5?color:aR<1.5?iS:aR<2.5?iK:aR<3.5?iPn:iH;'); };
@@ -295,8 +295,6 @@ export const jobGeo = k => { const M = new Mesher(); JOBITEMS[k](M); return M.bu
 
 // spilled crumbs
 export function crumbGeo() { const M = new Mesher(); for (const [x, y, z, r] of [[-.09, .06, 0, .11], [.1, .05, .05, .09], [.02, .15, -.03, .08]]) { const g = new THREE.IcosahedronGeometry(r, 0); g.translate(x, y, z); M.geo(g, C(0xf6b84a)); } const g = M.build(); g.scale(1.5, 1.5, 1.5); return g; }
-
-export function flagGeo() { const M = new Mesher(); M.beam([0, 0, 0], [0, 5.7, 0], .11, C(0xe8e2d2), 6); M.box(0, 0, 0, .5, .16, .5, C(0x8f8271)); M.geo(new THREE.SphereGeometry(.12, 8, 6).translate(0, 5.75, 0), C(0xffc21a)); return M.build(); }
 
 // a bin lid, for throwing
 export function lidGeo() { const M = new Mesher(), c = C(0xd0312b); M.box(0, 0, 0, .95, .1, 1.05, c); M.box(0, .1, 0, .8, .06, .88, C(0xe0463e)); M.box(0, .02, -.58, .5, .09, .14, C(0x9c211c)); return M.build(); }
