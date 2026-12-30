@@ -37,4 +37,6 @@ export const BREAKS = [
   { id: 'ghosts', what: 'parked cars are made of air', by: ['parked cars are solid'], swap: [['city.js', 'for (const c of t.still) { file(', 'for (const c of t.still) { if (0) file(']] },
   { id: 'steps', what: 'front steps are a solid block you cannot walk up', by: ['front steps'], swap: [['city.js', 'q.y1 + (q.y0 - q.y1) * Math.max(0,', 'q.y1 + 2 + 0 * Math.max(0,']] },
   { id: 'long-stay', what: 'a car hits something that is not there', by: ['a car: up an empty ramp'], swap: [['tricks.js', "if (Y < k.y - 2.2 || Y > k.y + 1.6", "if (Y < k.y - 2.2 || Y > k.y + 1.6 || Math.abs(Math.round(X + Z)) % 60 < 6"]] },
+  { id: 'drives-on-road', what: 'driveways run out onto the road', by: ['nothing from a yard'], swap: [['yards.js', 'L1: L1.slice(0, 2), Q1: Q1.slice(0, 2)', 'L1: mix(L, L1, 1.6), Q1: mix(Q, Q1, 1.6)']] },
+  { id: 'stars-through', what: 'stars shine through houses', by: ['moon and stars stay behind'], swap: [['sky.js', 'depthWrite: false, blending', 'depthWrite: false, depthTest: false, blending']] },
 ];

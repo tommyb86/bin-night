@@ -5,14 +5,16 @@
 export const HOUSE = `
 float cut(float d,float e){return 1.-smoothstep(-e,e,d);}
 float bars(float a,float b,float s,float h,float e){float k=floor((a+b)*.5/s+.5)*s;return cut(max(min(a,b)-k,k-max(a,b))-h,e);}
-float fine(float e,float s){return 1.-smoothstep(.16,.4,e/s);}
+float fine(float e,float s){return 1.-smoothstep(.13,.3,e/s);}
 vec3 lap(vec3 c,float y,float e){float f=fract(y/.17),p=max(e*9.8,.02),l=min(1.,.14/p)*clamp((.07+p*.5-abs(f-.93))/min(p,.14),0.,1.);return c*(1.-mix(.10,.40*l+.10*f,1.-smoothstep(.45,.9,p)));}
-vec3 pane(vec2 q,vec2 s,vec2 r,vec2 e,vec3 wall,vec3 trim,inout float w){vec2 d=s-abs(q),g=q+r*.1,k=s-abs(g);float a=max(e.x,e.y),o=1.-cut(min(d.x,d.y),a),f=1.-cut(min(d.x,d.y)+.11,a),b=cut(min(abs(g.x),abs(g.y))-.022,a);w=o*(1.-b)*(1.-cut(min(k.x,k.y)-.05,a));
-  return mix(mix(wall,trim,f),mix(mix(trim*.42,trim*.85,step(0.,min(k.x,k.y))),vec3(.035,.042,.05),w),o);}
+// how much of this pixel is inside a rectangle whose edges are d away. Across and up are weighed apart: along a wall seen nearly edge on, a pixel is wide and not tall
+float in2(vec2 d,vec2 e){return (1.-cut(d.x,e.x))*(1.-cut(d.y,e.y));}
+vec3 pane(vec2 q,vec2 s,vec2 r,vec2 e,vec3 wall,vec3 trim,inout float w){vec2 d=s-abs(q),g=q+r*.1,k=s-abs(g);float o=in2(d,e),f=in2(d+.11,e),b=max(cut(abs(g.x)-.022,e.x)*min(1.,.06/e.x),cut(abs(g.y)-.022,e.y)*min(1.,.06/e.y));w=o*(1.-b)*in2(k-.05,e);
+  return mix(mix(wall,trim,f),mix(mix(trim*.42,trim*.85,in2(k,e)),vec3(.035,.042,.05),w),o);}
 vec3 front(vec2 q,vec2 r,vec2 e,vec3 wall,vec3 trim,float id,inout float w){vec2 d=vec2(.46,1.05)-abs(q-vec2(0.,1.05)),g=q+r*.12;float a=max(e.x,e.y),o=1.-cut(min(d.x,d.y),a),f=1.-cut(min(d.x,d.y)+.11,a);vec3 dc=id<.3?vec3(.02,.09,.07):id<.55?vec3(.22,.03,.025):id<.8?vec3(.03,.06,.15):vec3(.30,.16,.07);
   vec2 k=vec2(.46,1.05)-abs(g-vec2(0.,1.05)),p=vec2(.27,.36)-abs(g-vec2(0.,1.5)),m=vec2(.27,.3)-abs(g-vec2(0.,.55));w=o*(1.-cut(min(p.x,p.y),a));dc*=1.-.35*cut(abs(min(m.x,m.y))-.012,a);dc=mix(dc,vec3(.5,.42,.2),cut(length(g-vec2(.36,1.))-.03,a));return mix(mix(wall,trim,f),mix(mix(trim*.42,dc,step(0.,min(k.x,k.y))),vec3(.04,.045,.05),w),o);}
 vec3 house(vec3 c,float sd,float dist,inout float w,inout float gs){
-  float H=vB.w-.16,cd=floor(vB.x/64.),n1=vB.y*100.,nb=floor(n1),bw=fract(n1)*10.,L=nb*bw,X=(vB.x-cd*64.)*bw,Y=vH,ty=mod(cd,4.),gate=floor(cd/8.),bay=min(floor(X/bw),nb-1.);vec2 e=clamp(vec2(fwidth(X),fwidth(Y))*.6,.003,.5);
+  float H=vB.w-.16,cd=floor((vB.x+.01)/64.),n1=vB.y*100.,nb=floor(n1),bw=fract(n1)*10.,L=nb*bw,X=(vB.x-cd*64.)*bw,Y=vH,ty=mod(cd,4.),gate=floor(cd/8.),bay=min(floor(X/bw),nb-1.);vec2 e=clamp(vec2(fwidth(X),fwidth(Y))*.6,.003,.5);
   vec3 N=normalize(vNw),T=vec3(N.z,0.,-N.x),D=normalize(vW-cameraPosition),trim=vec3(.80,.77,.69);vec2 r=clamp(vec2(dot(D,T),D.y)/max(-dot(D,N),.05),-12.,12.);
   float sn=dot(uSun,N),day=(1.-uN)*smoothstep(.0,.22,sn),amb=mix(.78,.42,day);vec2 s=vec2(dot(uSun,T),uSun.y)/max(sn,.1),P=vec2(X,Y);float id=h21(vec2(bay+cd,sd*91.)),mx=X-(bay+.5)*bw,ww=min(.62,bw*.5-.34);w=0.;
   if(mod(floor(cd/4.),2.)>.5){                                   // brick
@@ -21,9 +23,9 @@ vec3 house(vec3 c,float sd,float dist,inout float w,inout float gs){
     float nf=max(1.,floor((H-.3)/2.6)),fh=(H-.45)/nf,fl=clamp(floor((Y-.45)/fh),0.,nf-1.),y=Y-.45-fl*fh;if(Y<.4)br*=.72;br*=1.-.35*smoothstep(.5,.0,H-Y);
     if(ty>1.5&&bay==gate&&fl<.5){float pw=min(1.,bw*.5-.15);vec2 d=vec2(pw-abs(mx),min(y,2.25-y));float o=1.-cut(min(d.x,d.y),max(e.x,e.y));if(o>.01){   // the front porch is let into the wall
         float tx=r.x>0.?(pw-mx)/r.x:r.x<0.?(-pw-mx)/r.x:99.,tf=r.y<0.?-y/r.y:99.,tc=r.y>0.?(2.25-y)/r.y:99.,t=min(1.1,min(tx,min(tf,tc)));vec2 h=vec2(mx,y)+r*t,q=h+s*t;float lt=day*step(abs(q.x),pw)*step(q.y,2.25);vec3 o3;if(t>=1.1)o3=front(h,r,e,br*.95,trim,fract(sd*41.),w);else if(t==tf)o3=vec3(.30,.13,.09)*(.85+.15*step(.06,fract(h.x/.3))*step(.06,fract(t/.3)));else if(t==tc)o3=trim*.6;else o3=br*.8;gs=.4;return mix(br,o3*mix(amb*.85,1.,lt),o);}}
-    float wide=min(.95,bw*.5-.3),on=step(.3,id)*step(.35,wide)*step(1.9,fh);vec2 q=vec2(mx,y-1.45);if(on<.5)return br;vec2 d=vec2(wide,.62)-abs(q);
-    float a=max(e.x,e.y),si=(1.-cut(wide+.1-abs(mx),a))*cut(abs(y-.77)-.05,a);vec3 o=pane(q,vec2(wide,.62),r*1.4,e,br,trim*.9,w);vec2 g=q+r*.14;vec2 z=g+s*.14;float sh=step(.62,z.y)+step(wide,abs(z.x));
-    if(min(d.x,d.y)>0.){o=mix(o,br*.55,step(min(wide-abs(g.x),.62-abs(g.y)),0.));o*=mix(1.,amb,min(sh,1.)*day);}o=mix(o,br*1.25,si);o*=1.-.35*day*(1.-cut(wide+.1-abs(mx),a))*cut(abs(y-.66)-.06,a);return o;}
+    float wide=min(.95,bw*.5-.3),on=step(.3,id)*step(.35,wide)*step(1.9,fh);vec2 q=vec2(mx,y-1.45),v=clamp(r,-5.,5.);if(on<.5)return br;vec2 d=vec2(wide,.62)-abs(q);
+    float a=max(e.x,e.y),si=(1.-cut(wide+.1-abs(mx),e.x))*cut(abs(y-.77)-.05,e.y);vec3 o=pane(q,vec2(wide,.62),v*1.4,e,br,trim*.9,w);vec2 g=q+v*.14;vec2 z=g+s*.14;float sh=step(.62,z.y)+step(wide,abs(z.x));
+    {float n=in2(d,e),rv=(1.-in2(vec2(wide,.62)-abs(g),e))*n;o=mix(o,br*.55,rv);w*=1.-rv;o*=mix(1.,amb,min(sh,1.)*day*n);}o=mix(o,br*1.25,si);o*=1.-.35*day*(1.-cut(wide+.1-abs(mx),e.x))*cut(abs(y-.66)-.06,e.y);return o;}
   float uc=vB.w>4.4?2.05:.6,y=Y-uc,top=H-uc;
   if(y<0.){                                                      // under the house: stumps, battens and a dark cool space with the sun coming in low
     float tg=r.y<0.&&Y>0.?-Y/r.y:99.,tc=r.y>0.?(uc-.2-Y)/r.y:99.,t=min(4.,min(tg,max(tc,0.)));vec2 h=P+r*t,q=h+s*t;float sl=uc>1.?.5:1.;vec3 o=c*.05;
@@ -57,12 +59,13 @@ vec3 house(vec3 c,float sd,float dist,inout float w,inout float gs){
   return o;}`;
 
 // (the squares looked at are remembered: the next wall of the same house nearly always wants the same ones)
-const near = (S, x, z, R) => { const i0 = Math.floor((x - R) / 50), i1 = Math.floor((x + R) / 50), j0 = Math.floor((z - R) / 50), j1 = Math.floor((z + R) / 50); let L = S.last; if (!L || L.i0 !== i0 || L.i1 !== i1 || L.j0 !== j0 || L.j1 !== j1) { const u = new Set(); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const l = S.get(i * 4096 + j); if (l) for (const s of l) u.add(s); } S.last = L = { i0, i1, j0, j1, l: [...u] }; }
-  let bd = R, bx = 0, bz = 0, hit = false; for (const s of L.l) { if (x < (s[0] < s[2] ? s[0] : s[2]) - bd - s[4] || x > (s[0] > s[2] ? s[0] : s[2]) + bd + s[4]) continue; const dx = s[2] - s[0], dz = s[3] - s[1], f = Math.max(0, Math.min(1, ((x - s[0]) * dx + (z - s[1]) * dz) / (dx * dx + dz * dz || 1))), px = s[0] + dx * f, pz = s[1] + dz * f, d = Math.sqrt((px - x) * (px - x) + (pz - z) * (pz - z)) - s[4]; if (d < bd) { bd = d; bx = px; bz = pz; hit = true; } } return hit ? [bx, bz, bd] : null; };
+const near = (S, x, z, R) => { const i0 = Math.floor((x - R) / 50), i1 = Math.floor((x + R) / 50), j0 = Math.floor((z - R) / 50), j1 = Math.floor((z + R) / 50); let L = S.last; if (!L || L.i0 !== i0 || L.i1 !== i1 || L.j0 !== j0 || L.j1 !== j1) { const u = new Set(); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const l = S.get(i * 4096 + j); if (l) for (const s of l) u.add(s); } S.last = L = { i0, i1, j0, j1, l: [...u] }; } return scan(L.l, x, z, R); };
+const scan = (l, x, z, R) => { let bd = R, bx = 0, bz = 0, hit = false; for (const s of l) { if (x < (s[0] < s[2] ? s[0] : s[2]) - bd - s[4] || x > (s[0] > s[2] ? s[0] : s[2]) + bd + s[4]) continue; const dx = s[2] - s[0], dz = s[3] - s[1], f = Math.max(0, Math.min(1, ((x - s[0]) * dx + (z - s[1]) * dz) / (dx * dx + dz * dz || 1))), px = s[0] + dx * f, pz = s[1] + dz * f, d = Math.sqrt((px - x) * (px - x) + (pz - z) * (pz - z)) - s[4]; if (d < bd) { bd = d; bx = px; bz = pz; hit = true; } } return hit ? [bx, bz, bd] : null; };
 // every street and path near a tile, filed by 50 m squares. A house wants to know which side its street is on, and its steps have to stop short of the footpath
 export function streets(lines) { const car = new Map(), all = new Map(), front = new Map(), put = (M, s) => { for (let i = Math.floor(Math.min(s[0], s[2]) / 50); i <= Math.floor(Math.max(s[0], s[2]) / 50); i++) for (let j = Math.floor(Math.min(s[1], s[3]) / 50); j <= Math.floor(Math.max(s[1], s[3]) / 50); j++) { const k = i * 4096 + j; (M.get(k) || M.set(k, []).get(k)).push(s); } };
   for (const l of lines) { if (l.b) continue; const p = l.p; for (let i = 2; i < p.length; i += 2) { const s = [p[i - 2] / 10, p[i - 1] / 10, p[i] / 10, p[i + 1] / 10, l.w / 20 + (l.c ? 3.3 : .5)]; put(all, s); if (l.c) put(car, s); if (l.c ? l.w >= 60 : l.w > 80) put(front, [...s.slice(0, 4), l.w / 20]); } }
-  return { car: (x, z, R) => near(car, x, z, R), all: (x, z, R) => near(all, x, z, R), shop: (x, z, R) => near(front, x, z, R) }; }
+  return { car: (x, z, R) => near(car, x, z, R), all: (x, z, R) => near(all, x, z, R), shop: (x, z, R) => near(front, x, z, R), // the same answers for one house and its yard, without looking further than r metres each time
+    about: (x, z, r) => { const part = M => { const u = new Set(); for (let i = Math.floor((x - r) / 50); i <= Math.floor((x + r) / 50); i++) for (let j = Math.floor((z - r) / 50); j <= Math.floor((z + r) / 50); j++) for (const s of M.get(i * 4096 + j) || []) if (Math.min(s[0], s[2]) - s[4] < x + r && Math.max(s[0], s[2]) + s[4] > x - r && Math.min(s[1], s[3]) - s[4] < z + r && Math.max(s[1], s[3]) + s[4] > z - r) u.add(s); const l = [...u]; return (X, Z, R) => scan(l, X, Z, R); }; return { car: part(car), all: part(all) }; } }; }
 export const BAY = L => Math.max(1, Math.min(40, Math.round(L / 3.4)));
 // Which wall faces the street, which walls have a verandah, and where the front steps go. clear(x, z) says whether a spot is free to build steps on
 export function plan(p, h, s, gr, st, ground, clear) {
