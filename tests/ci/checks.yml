@@ -1,0 +1,42 @@
+# Switched off: GitHub only looks in .github/workflows. To switch it on, move this file there as checks.yml.
+# On a pull request that touches the game it runs the quick set. From the Actions tab you can run either set by hand.
+name: Checks
+on:
+  pull_request:
+    paths: ['game/**', 'tests/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+    inputs:
+      set:
+        description: Which checks
+        type: choice
+        options: [quick, full]
+        default: full
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+      - run: node run.mjs "$SET" --json "$RUNNER_TEMP/result.json"
+        env:
+          SET: ${{ inputs.set || 'quick' }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: ignore
