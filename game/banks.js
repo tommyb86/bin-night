@@ -50,14 +50,14 @@ export function makeBanks(root, city) {
       if (H(6) < .3 && b1 - b0 > 2.4) S.push(['yak', cx, y + .04, cz, Math.atan2(ux, uz), 1]); } }
 
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), sc = new THREE.Vector3(), set = (q, x, y, z, a, s, sy = s) => { if (q.count >= q.instanceMatrix.count) return false; q.setMatrixAt(q.count++, m4.compose(v.set(x, y, z), q4.setFromAxisAngle(up, a), sc.set(s, sy, s))); return true; };
-  let lx = 1e9, lz = 1e9, todo = true, F = [];
+  const STUFF = ['pile', 'cru', 'half', 'tin', 'yak']; let lx = 1e9, lz = 1e9, todo = true, F = [];
   B.update = (x, z, t) => { while (had < city.pieces.length) { add(city.pieces[had++]); todo = true; }
     if (todo || Math.hypot(x - lx, z - lz) > 14) { lx = x; lz = z; todo = false; const t0 = performance.now(), N = [], r = Math.ceil(1500 / CELL), X = Math.floor(x / CELL), Z = Math.floor(z / CELL), L = []; F = [];
       for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) { const c = cells.get((X + i + 500) * 4096 + Z + j + 500); if (c) L.push([Math.hypot((X + i + .5) * CELL - x, (Z + j + .5) * CELL - z), c]); } L.sort((a, b) => a[0] - b[0]);
       for (const k in I) I[k].count = I[k].cast = 0;
       for (const [d, c] of L) { if (!c.man) { if (performance.now() - t0 > 3 && d > 260) { todo = true; continue; } grow(c); } if (!c.stuff && d < 420) moor(c); for (const m of c.man) { const e = Math.hypot(m[0] - x, m[2] - z); if (e < 380) N.push([e, m]); else if (e < 1500) set(I.far, m[0], m[1], m[2], m[3], m[4] * 1.1); } if (d < 420) for (const o of c.stuff) F.push([Math.hypot(o[1] - x, o[3] - z), o]); }
-      N.sort((a, b) => a[0] - b[0]); for (const [e, m] of N) { if (e < 85 && set(I.man, ...m)) { if (e < 45) I.man.cast = I.man.count; } else set(I.mid, m[0], m[1], m[2], m[3], m[4]) || set(I.far, ...m); } F = F.filter(o => o[0] < 300).sort((a, b) => a[0] - b[0]); for (const k of ['man', 'mid', 'far']) I[k].instanceMatrix.needsUpdate = true; }
+      N.sort((a, b) => a[0] - b[0]); for (const [e, m] of N) { if (e < 85 && set(I.man, ...m)) { if (e < 45) I.man.cast = I.man.count; } else set(I.mid, m[0], m[1], m[2], m[3], m[4]) || set(I.far, ...m); } F = F.filter(o => o[0] < 300).sort((a, b) => a[0] - b[0]); for (const k of ['man', 'mid', 'far']) { I[k].instanceMatrix.needsUpdate = true; I[k].visible = I[k].count > 0; } if (!F.length) for (const k of STUFF) I[k].visible = false; }
     // boats sit and nod; posts and kayaks don't
-    if (F.length) { for (const k of ['pile', 'cru', 'half', 'tin', 'yak']) I[k].count = I[k].cast = 0; for (const [d, [k, X, y, Z, a, s]] of F) { const q = I[k], bob = k === 'pile' || k === 'yak' ? 0 : .05 * Math.sin(t * .9 + X); if (set(q, X, y + bob, Z, a + bob * .3, s) && d < 60) q.cast = q.count; } for (const k of ['pile', 'cru', 'half', 'tin', 'yak']) I[k].instanceMatrix.needsUpdate = true; } };
+    if (F.length) { for (const k of ['pile', 'cru', 'half', 'tin', 'yak']) I[k].count = I[k].cast = 0; for (const [d, [k, X, y, Z, a, s]] of F) { const q = I[k], bob = k === 'pile' || k === 'yak' ? 0 : .05 * Math.sin(t * .9 + X); if (set(q, X, y + bob, Z, a + bob * .3, s) && d < 60) q.cast = q.count; } for (const k of STUFF) { I[k].instanceMatrix.needsUpdate = true; I[k].visible = I[k].count > 0; } } };
   return B;
 }

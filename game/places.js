@@ -97,3 +97,6 @@ export const RUNS = [
   { k: 'brook', name: 'Brook run', type: 'ring', med: [265, 160, 90], d: 'Down Kedron Brook to Kalinga Park.' },
   { k: 'bay', name: 'Harbour lap', type: 'ring', med: [290, 175, 99], d: 'Wynnum Jetty to Manly, around the breakwater.' },
 ];
+
+// The river pilots' names for each stretch of the river, still on the charts. x, z is midstream
+export const REACHES = [['Long Pocket Reach', -2380, 4046], ['Cemetery Reach', -270, 2747], ['St Lucia Reach', -2069, 1977], ['Toowong Reach', -2597, 1084], ['Milton Reach', -1802, 93], ['South Brisbane Reach', -235, -49], ['Town Reach', 860, -7], ['Petrie Bight', 835, -819], ['Shafston Reach', 1521, -413], ['Humbug Reach', 2853, -49], ['Bulimba Reach', 2543, -2728], ['Hamilton Reach', 3162, -3614], ['Quarries Reach', 6928, -2936], ['Lytton Reach', 10310, -5161]];

@@ -13,6 +13,7 @@ group('Parks', { at: [-2510, 2688], save: LOW }, check => {
 
 group('The river bank', { at: [-2070, 3790], save: LOW }, check => {
   check('a moored boat holds you up, and none is parked on land or under a bridge', { look: 'banks.js, moor()' }, async (g, t) => { await g.run(2, g.quiet); const S = [...g.B.banks.cells.values()].flatMap(c => c.stuff || []).filter(s => /cru|half|tin/.test(s[0])); t.ok(S.length > 8, `only ${S.length} boats at Yeronga`); for (const s of S) t.ok(g.city.isWater(s[1], s[3]) && !(g.city.deckY(s[1], s[3]) > -1e8), `a boat at ${s[1] | 0}, ${s[3] | 0} is not on open water`); let ok = 0; for (const s of S.slice(0, 4)) { const r = await drop(g, { x: s[1], z: s[3], top: 1.5 }, 3); if (r.low > .3) ok++; } t.is(ok, 4, 'boats landed on'); });
+  check('the river goes by its real names, and the creeks by theirs', { look: 'game.js, waterAt() and places.js, REACHES' }, async (g, t) => { const W = g.B.waterAt; for (const [x, z, n] of [[2853, -49, 'Humbug Reach'], [860, -7, 'Town Reach'], [-235, -49, 'South Brisbane Reach'], [2713, 455, 'Norman Creek'], [842, -3376, 'Breakfast Creek']]) { t.is(W(x, z), n, `the water at ${x}, ${z}`); } });
   check('mangroves keep out from under bridges', { look: 'banks.js, grow()' }, async (g, t) => { let n = 0, bad = 0; for (const c of g.B.banks.cells.values()) for (const m of c.man || []) { n++; if (g.city.deckY(m[0], m[2]) > -1e8) bad++; } t.ok(n > 200, `only ${n} grew`); t.is(bad, 0, 'mangroves under a deck'); });
 });
 
