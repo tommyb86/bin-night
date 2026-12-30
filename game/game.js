@@ -1,35 +1,35 @@
 // Bin Night: you are a bin chicken, and all of inner Brisbane is yours to explore. Arcade runs are there when you want them.
 import * as THREE from 'three';
-import { buildCity, unpack, U, WATER, Mesher, NOISE } from './city.js?v=70';
-import { makeStadium } from './stadium.js?v=70';
-import { makeLandmarks } from './landmarks-a.js?v=70';
-import { makeLandmarksB, trimTile, trimFar } from './landmarks-b.js?v=70';
-import { makeQueenStreet, trimMall } from './queen-street.js?v=70';
-import { makeSlides } from './slides.js?v=70';
-import { makeRail } from './rail.js?v=70';
-import { guide } from './guide.js?v=70';
-import { makeOld, OLD, BEAK, WAIT, CHAT } from './old.js?v=70';
-import * as MD from './models.js?v=70';
-import { plain, shade, tuft } from './lean.js?v=70';
-import { carKinds, dogGeo, stillGeo, BED } from './cars.js?v=70';
-import { makeDrive } from './drive.js?v=70';
-import { makeHud } from './hud.js?v=70';
-import { PLACES, RUNS, REACHES } from './places.js?v=70';
-import { MORE, dearer, wasTo, OLDTOP, STATUE, statueAt, QUESTS, LOCALS, SKILLS, TALENTS, TRIALS, NESTS, FLOCK, JOBS, TAKEAWAY, feastCost, HATINFO, GANGS, startTurf, FMOVES, FRANKS, TIERS, GEAR, SETS, RARES, TALL, TAT, GRADES, LIDS, VOTES, MAXLV, levelOf, oldLevel, sumTo, needFor, titleOf, oddJob } from './rpg.js?v=70';
-import { KINDS, makeMate, headOf } from './mates.js?v=70';
-import { makeScrap } from './scrap.js?v=70';
-import { makeMall } from './mall.js?v=70';
-import { makeTricks } from './tricks.js?v=70';
-import { makeTrees, TREES as STYLES, COMES, NODE, FULL, GATE, bigKey } from './trees.js?v=70';
-import { BAYTURF, BAYNEXT, BAYCHIPS, BAYRING, gateway, makeBoats, makeMud } from './bay.js?v=70';
-import { makeLife } from './life.js?v=70';
-import { treeAt, avenue, farTree, petals, JAC, POIN } from './flora.js?v=70';
-import { makeBanks } from './banks.js?v=70';
-import { makeParks } from './parks.js?v=70';
-import { today, nye, riverfire } from './season.js?v=70';
-import { makeFlags, FAR as FLAGFAR, FIND as FLAGFIND } from './flags.js?v=70';
-import { makeSky, heavens, TOWER } from './sky.js?v=70';
-import { wild as calls, sfx, startAudio, musicTick, isMuted, setMuted, suspend, stormSound } from './audio.js?v=70';
+import { buildCity, unpack, U, WATER, Mesher, NOISE } from './city.js?v=72';
+import { makeStadium } from './stadium.js?v=72';
+import { makeLandmarks } from './landmarks-a.js?v=72';
+import { makeLandmarksB, trimTile, trimFar } from './landmarks-b.js?v=72';
+import { makeQueenStreet, trimMall } from './queen-street.js?v=72';
+import { makeSlides } from './slides.js?v=72';
+import { makeRail } from './rail.js?v=72';
+import { guide } from './guide.js?v=72';
+import { makeOld, OLD, BEAK, WAIT, CHAT } from './old.js?v=72';
+import * as MD from './models.js?v=72';
+import { plain, shade, tuft } from './lean.js?v=72';
+import { carKinds, dogGeo, stillGeo, BED } from './cars.js?v=72';
+import { makeDrive } from './drive.js?v=72';
+import { makeHud } from './hud.js?v=72';
+import { PLACES, RUNS, REACHES } from './places.js?v=72';
+import { MORE, dearer, wasTo, OLDTOP, STATUE, statueAt, QUESTS, LOCALS, SKILLS, TALENTS, TRIALS, NESTS, FLOCK, JOBS, TAKEAWAY, feastCost, HATINFO, GANGS, startTurf, FMOVES, FRANKS, TIERS, GEAR, SETS, RARES, TALL, TAT, GRADES, LIDS, VOTES, MAXLV, levelOf, oldLevel, sumTo, needFor, titleOf, oddJob } from './rpg.js?v=72';
+import { KINDS, makeMate, headOf } from './mates.js?v=72';
+import { makeScrap } from './scrap.js?v=72';
+import { makeMall } from './mall.js?v=72';
+import { makeTricks } from './tricks.js?v=72';
+import { makeTrees, TREES as STYLES, COMES, NODE, FULL, GATE, bigKey } from './trees.js?v=72';
+import { BAYTURF, BAYNEXT, BAYCHIPS, BAYRING, gateway, makeBoats, makeMud } from './bay.js?v=72';
+import { makeLife } from './life.js?v=72';
+import { treeAt, avenue, farTree, petals, JAC, POIN } from './flora.js?v=72';
+import { makeBanks } from './banks.js?v=72';
+import { makeParks } from './parks.js?v=72';
+import { today, nye, riverfire } from './season.js?v=72';
+import { makeFlags, FAR as FLAGFAR, FIND as FLAGFIND } from './flags.js?v=72';
+import { makeSky, heavens, TOWER } from './sky.js?v=72';
+import { wild as calls, sfx, startAudio, musicTick, isMuted, setMuted, suspend, stormSound } from './audio.js?v=72';
 
 const $ = id => document.getElementById(id), rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, wrapA = a => Math.atan2(Math.sin(a), Math.cos(a)), damp = (k, dt) => 1 - Math.exp(-k * dt);
@@ -37,7 +37,7 @@ const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('binnight.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('binnight.' + k, JSON.stringify(v)); } catch {} } };
 
 // ---------- the renderer ----------
-const VER = 70; // shown on the pause screen, and compared with the page on the server
+const VER = 72; // shown on the pause screen, and compared with the page on the server
 const canvas = $('gl'), hudCv = $('hud');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', ...(globalThis.__glopt || {}) }); }
@@ -73,7 +73,7 @@ function light(p) { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0])
 const GL = [0x232c33, 0x3c4a49, 0x66756a, 0xc4d2d6].map(c => new THREE.Color(c)); function gloom(k) { scene.fog.near = lerp(700, 120, k); scene.fog.far = lerp(11000, 3800, k); if (k < .002) return; const n = 1 - U.n.value * .6, f = U.flash.value, t = new THREE.Color(), mix = (c, i) => c.lerp(t.copy(GL[i]).multiplyScalar(n), k * .86); mix(skyU.top.value, 0); mix(skyU.mid.value, 1); mix(skyU.low.value, 2); mix(scene.fog.color, 2); U.haze.value.copy(scene.fog.color); mix(U.sky.value, 1); sun.color.lerp(GL[3], k * .8); sun.intensity *= 1 - k * .8; hemi.color.lerp(GL[3], k * .7); hemi.intensity = hemi.intensity * (1 - k * .3) + f * 2.6; U.n.value = Math.max(U.n.value, k * .42); }
 
 // ---------- load the city ----------
-const say = s => { $('load').textContent = s; }, getJSON = async u => { const r = await fetch(u + '?v=70'); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+const say = s => { $('load').textContent = s; }, getJSON = async u => { const r = await fetch(u + '?v=72'); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 // what's in the bins at this time of year
 const TAG = (q => nye(q) ? 'Big night for bottles.' : q.m === 12 && q.d > 24 || q.m === 1 && q.d < 7 ? 'Prawn heads. In this heat.' : q.m === 1 && q.d > 24 && q.d < 28 ? 'Somebody dropped a lamington.' : q.m === 8 ? 'Show week. Half a dagwood dog.' : riverfire(q) ? 'Everyone\'s looking up. Go now.' : q.m === 10 || q.m === 11 ? 'Storm\'s coming. Tie your lid down.' : q.m === 6 || q.m === 7 ? 'Cold night. Warm bins.' : 'Put your bins out. We\'re hungry.')(today());
 const LOADS = ['Waking the ibis', 'Looking for a park in West End', 'Waiting for the next CityCat', 'Merging on to the Gateway', 'Walking up a hill in Paddington', 'Checking which bin it is this week', 'Moving the bin back off the road'];
@@ -958,7 +958,7 @@ function camera1(dt) { const wide = hud.w > hud.h; if (G.mode === 'title' || (G.
     const f = F.c.foes[0], b = F.c.shell || (f.st === 'poop' ? null : f.st === 'line' || f.st === 'dash' ? { x: f.o[0], z: f.o[1] } : f), l = b ? Math.hypot(b.x - P.x, b.z - P.z) : 0; if (l > 1.6) { const df = wrapA(Math.atan2(b.x - P.x, b.z - P.z) - cam.yaw); cam.yaw += clamp(df * 4.5, -4.5, 4.5) * Math.min(1, l / 4) * dt; } cam.pit += (.33 - cam.pit) * damp(3, dt); }
   else if (!look && cam.free <= 0) { const df = wrapA(P.yaw - cam.yaw); if (P.mag && Math.abs(df) < 2.5) cam.yaw += df * damp(P.air ? 2.2 : 1.5, dt); cam.pit += ((P.air ? .2 + clamp(-P.vy, -5, 8) * .035 : .36) - cam.pit) * damp(1.4, dt); }
   const D = ((wide ? 5.2 : 6.4) + (P.air ? 1.2 + Math.min(P.sp, 34) * .085 : 0)) * (1 + (size1 - 1) * .62) + (F ? F.c.big ? 5.5 : .9 : 0) + (TK.car ? TK.car.c.garbo ? 8.5 : 2.4 : 0); cam.d += (D - cam.d) * damp(3, dt); const cp = Math.cos(cam.pit), tx = P.x, ty = P.y + 1.15 * size1, tz = P.z; let d = cam.d, ox = -Math.sin(cam.yaw) * cp, oz = -Math.cos(cam.yaw) * cp, oy = Math.sin(cam.pit); for (let s = 1; s <= cam.d; s += .5) if (city.blocked(tx + ox * (s + .5), tz + oz * (s + .5), ty + oy * s - .6)) { d = Math.max(1.4, s - .3); break; } cam.dd = cam.dd === undefined || d < cam.dd ? d : cam.dd + (d - cam.dd) * damp(3, dt);
-  const cx = tx + ox * cam.dd, cz = tz + oz * cam.dd, cy = Math.min(Math.max(ty + oy * cam.dd, city.surface(cx, cz) + .6), DN.on ? DN.roofAt(cx, cz) - .5 : 1e9), e16 = Math.exp(-16 * dt), ease = (a, t0, t1) => { const v = dt > 0 ? (t1 - t0) / dt / 16 : 0; return t1 - v + (a - t0 + v) * e16; }; if (dt > 0) { cam.x = ease(cam.x, cam.tx ?? cx, cx); cam.y = ease(cam.y, cam.ty ?? cy, cy); cam.z = ease(cam.z, cam.tz ?? cz, cz); } cam.tx = cx; cam.ty = cy; cam.tz = cz; if (Math.hypot(cx - cam.x, cz - cam.z) > 25) { cam.x = cx; cam.y = cy; cam.z = cz; } shake = Math.max(0, shake - dt); const q = shake * .6; camera.position.set(cam.x + rnd(-q, q), cam.y + rnd(-q, q), cam.z + rnd(-q, q)); camera.lookAt(tx + Math.sin(cam.yaw) * 1.2, ty + .25, tz + Math.cos(cam.yaw) * 1.2); const f = (wide ? 58 : 66) + clamp(P.sp - 10, 0, 20) * .6; if (Math.abs(f - camera.fov) > .1) { camera.fov += (f - camera.fov) * damp(3, dt); camera.updateProjectionMatrix(); } }
+  const cx = tx + ox * cam.dd, cz = tz + oz * cam.dd, sf = city.surface(cx, cz) + .6, up = Math.max(ty + oy * cam.dd, sf), low = DN.on ? 0 : Math.max(0, up - city.awnLow(cx, cz, P.y) + .45); cam.lid = low > (cam.lid || 0) ? low : (cam.lid || 0) + (low - (cam.lid || 0)) * damp(1.6, dt); /* down under an awning at once, and up again slowly, so a row of them with gaps doesn't bob you about */ const cy = DN.on ? Math.min(up, DN.roofAt(cx, cz) - .5) : Math.max(up - cam.lid, sf), e16 = Math.exp(-16 * dt), ease = (a, t0, t1) => { const v = dt > 0 ? (t1 - t0) / dt / 16 : 0; return t1 - v + (a - t0 + v) * e16; }; if (dt > 0) { cam.x = ease(cam.x, cam.tx ?? cx, cx); cam.y = ease(cam.y, cam.ty ?? cy, cy); cam.z = ease(cam.z, cam.tz ?? cz, cz); } cam.tx = cx; cam.ty = cy; cam.tz = cz; if (Math.hypot(cx - cam.x, cz - cam.z) > 25) { cam.x = cx; cam.y = cy; cam.z = cz; } shake = Math.max(0, shake - dt); const q = shake * .6; camera.position.set(cam.x + rnd(-q, q), cam.y + rnd(-q, q), cam.z + rnd(-q, q)); camera.lookAt(tx + Math.sin(cam.yaw) * 1.2, ty + .25, tz + Math.cos(cam.yaw) * 1.2); const f = (wide ? 58 : 66) + clamp(P.sp - 10, 0, 20) * .6; if (Math.abs(f - camera.fov) > .1) { camera.fov += (f - camera.fov) * damp(3, dt); camera.updateProjectionMatrix(); } }
 
 let saveT = 0; const SKY = [null, .1, .62, 1], skyAt = () => { if (S.sky) return SKY[S.sky]; const c = G.cyc % 640, d = c < 400 ? c / 400 : c < 520 ? 1 : 1 - (c - 520) / 120; return d + (1 - d) * LIFE.season.show; };   // the big fireworks on New Year's Eve bring the dark with them
 // how fast you are really moving over the map, in km/h: one unit is one metre

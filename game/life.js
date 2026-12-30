@@ -2,8 +2,8 @@
 // a possum on the gutter, toads under the lights. And people being people: umbrellas, dogs, and something to say about the weather.
 // Nothing here can hurt you, be eaten or be robbed. Every kind is one batch, drawn only when there's one about.
 import * as THREE from 'three';
-import { Mesher, U } from './city.js?v=70';
-import { makeSeason, talk } from './season.js?v=70';
+import { Mesher, U } from './city.js?v=72';
+import { makeSeason, talk } from './season.js?v=72';
 const C = h => new THREE.Color(h), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)], turn = a => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = (v, n) => ((v % n) + n * 1.5) % n - n / 2;
 const ball = (M, x, y, z, a, b, c, col, w = 7, h = 5, rx = 0) => { const g = new THREE.SphereGeometry(1, w, h); g.scale(a, b, c); if (rx) g.rotateX(rx); g.translate(x, y, z); M.geo(g, C(col)); }, cone = (M, x, y, z, r, l, col, rx, w = 5) => { const g = new THREE.ConeGeometry(r, l, w); g.rotateX(rx); g.translate(x, y, z); M.geo(g, C(col)); };
 

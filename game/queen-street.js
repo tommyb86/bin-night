@@ -2,9 +2,9 @@
 // u runs along the mall towards Edward Street, v runs across it towards Elizabeth Street, and 0,0 is the middle of Albert Street. y is up from F.
 // Whatever is drawn as something to stand on is also handed to the city as a solid, from the same numbers.
 import * as THREE from 'three';
-import { U, NOISE, Mesher } from './city.js?v=70';
-import { Kit, norm } from './landmarks-a.js?v=70';
-import { blob, taper, treeMat, ibisGeo, lam } from './models.js?v=70';
+import { U, NOISE, Mesher } from './city.js?v=72';
+import { Kit, norm } from './landmarks-a.js?v=72';
+import { blob, taper, treeMat, ibisGeo, lam } from './models.js?v=72';
 
 const X = 123.2, Z = -424.2, A = Math.atan2(-.657, .755), F = 14, cA = Math.cos(A), sA = Math.sin(A), C = h => new THREE.Color(h);
 const xz = (u, v) => [X + u * cA - v * sA, Z + u * sA + v * cA], uv = (x, z) => [(x - X) * cA + (z - Z) * sA, (z - Z) * cA - (x - X) * sA];
@@ -178,7 +178,8 @@ export function makeQueenStreet(city, scene, mkCanvas, stad) {
 
   // a bed of the same stone just under the paving: the map's pieces of ground leave hairline gaps between them, and what's below shows as a pale thread
   const stone = C(0xbcc4ce);   // the afternoon sun turns this into the pale grey of the photos
-  for (const [a, b, c, d] of [[-216, -12.6, 212, 8.7], [-6.5, -55, 8.5, -12.6], [-6.5, 8.7, 8.5, 49]]) { const n = Math.ceil((b === -12.6 ? c - a : 15) / 6), m = Math.ceil((d - b) / 6); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const u = a + (c - a) * i / n, U = a + (c - a) * (i + 1) / n, v = b + (d - b) * j / m, V = b + (d - b) * (j + 1) / m, y = (p, q) => [p, G(p, q) - .05, q]; at((u + U) / 2).B.quad(y(u, v), y(U, v), y(U, V), y(u, V), stone, 0, [0, 1], [0, 1], [0, 1, 0]); } }
+  const bed = (() => { const P = [], N = [], K = [], I = []; for (const [a, b, c, d] of [[-216, -12.6, 212, 8.7], [-6.5, -55, 8.5, -12.6], [-6.5, 8.7, 8.5, 49]]) { const n = Math.ceil((b === -12.6 ? c - a : 15) / 6), m = Math.ceil((d - b) / 6), o = P.length / 3; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const [x, z] = xz(a + (c - a) * i / n, b + (d - b) * j / m); P.push(x, city.ground(x, z) - .05, z); N.push(0, 1, 0); K.push(stone.r, stone.g, stone.b); if (i && j) { const q = o + i * (m + 1) + j; I.push(q, q - m - 2, q - 1, q, q - m - 1, q - m - 2); } } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(new Array(P.length / 3).fill(6), 1)); g.setIndex(I); const q = new THREE.Mesh(g, city.gmat); q.receiveShadow = true; scene.add(q); return q; })();   // drawn as the ground is, so a gap shows the same paving
 
   // ---------- put it all in the world ----------
   const root = new THREE.Group(); root.position.set(X, F, Z); root.rotation.y = -A; scene.add(root); for (const p of PART) { p.g = new THREE.Group(); root.add(p.g); p.body = new THREE.Mesh(p.B.build(), mat); p.fine = new THREE.Mesh(p.D.build(), mat); p.body.castShadow = true; p.body.receiveShadow = p.fine.receiveShadow = true; p.g.add(p.body, p.fine); p.tris = (p.B.I.length + p.D.I.length) / 3; p.B = p.D = null; }
@@ -194,7 +195,7 @@ export function makeQueenStreet(city, scene, mkCanvas, stad) {
   const hit = (x, z, e) => { const [u, v] = uv(x, z); if (Math.abs(u) > 226 || v < -58 || v > 16) return false; for (const r of keep) if (u > r[0] - e && u < r[2] + e && v > r[1] - e && v < r[3] + e) return true; return false; };
   const { has: h0, ceil: c0, tick: t0 } = stad; stad.has = (x, z, e = 0) => h0(x, z, e) || hit(x, z, e);
   stad.ceil = (x, z, y) => { let c = c0(x, z, y); const [u, v] = uv(x, z); if (Math.abs(u) > 226 || v < -58 || v > 16) return c; const w = y - F; for (const o of over) if (u > o[0] && u < o[2] && v > o[1] && v < o[3]) { const b = o[4](u, v); if (b < 1e8 && w < b) c = Math.min(c, F + b - 1.3); } return c; };
-  stad.tick = (x, y, z) => { t0(x, y, z); const [u, v] = uv(x, z), t = U.t.value; art.color.setScalar(1 - U.n.value * .25); for (const p of PART) { const d = Math.hypot(Math.max(0, Math.abs(u - p.u) - 70), v, y - F); p.g.visible = d < 3200; p.fine.visible = d < 170; } const d = Math.hypot(Math.max(0, Math.abs(u) - 215), v, y - F); sign.visible = d < 650; for (const q of grove) q.visible = d < 1300; bath.forEach((m, i) => { m.visible = d < 260 && Math.abs(u) < 260; if (m.visible) { const s = Math.sin(t * (1.3 + i * .35) + i * 2); m.rotation.x = s > .55 ? (s - .55) * .9 : 0; } }); };
+  stad.tick = (x, y, z) => { t0(x, y, z); const [u, v] = uv(x, z), t = U.t.value; art.color.setScalar(1 - U.n.value * .25); for (const p of PART) { const d = Math.hypot(Math.max(0, Math.abs(u - p.u) - 70), v, y - F); p.g.visible = d < 3200; p.fine.visible = d < 170; } const d = Math.hypot(Math.max(0, Math.abs(u) - 215), v, y - F); sign.visible = bed.visible = d < 650; for (const q of grove) q.visible = d < 1300; bath.forEach((m, i) => { m.visible = d < 260 && Math.abs(u) < 260; if (m.visible) { const s = Math.sin(t * (1.3 + i * .35) + i * 2); m.rotation.x = s > .55 ? (s - .55) * .9 : 0; } }); };
   // grey granite underfoot, not the orange the map paints a mall
   city.pave = (r, K, A, b) => { let n = 0; if (Math.abs(r[0].x - X) > 320 || Math.abs(r[0].y - Z) > 320) return; for (const p of r) if (inMall(p.x, p.y, 1)) n++; if (!n) return; for (let i = b; i < b + r.length; i++) { K[i * 3] = stone.r; K[i * 3 + 1] = stone.g; K[i * 3 + 2] = stone.b; A[i] = 6; } };
   return { root, parts: PART, sign, grove, bath, trees, keep, over, solids, perch, hit, line, slot, uv, xz, F, tris: PART.reduce((a, p) => a + p.tris, 0) + grove.reduce((a, q) => a + (q.geometry.index?.count || 0) / 3 * trees.length / 2, 0) };

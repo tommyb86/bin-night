@@ -45,4 +45,5 @@ export const BREAKS = [
   { id: 'stars-through', what: 'stars shine through houses', by: ['moon and stars stay behind'], swap: [['sky.js', 'depthWrite: false, blending', 'depthWrite: false, depthTest: false, blending']] },
   { id: 'mall-house', what: 'the map puts a house and trees back in Queen Street Mall', by: ['nothing from the map is left'], swap: [['game.js', 'trimMall(k, ', '((a, b) => b)(k, ']] },
   { id: 'mall-block', what: 'the cafe grows until it closes the mall', by: ['there is always a way through'], swap: [['queen-street.js', 'solid(rect(wall), g + 3.25)', 'solid(rect([18, -16, 45, 14]), g + 3.25)']] },
+  { id: 'tin-hat', what: 'the camera ends up inside a shop awning', by: ['from inside the tin'], swap: [['game.js', 'city.awnLow(cx, cz, P.y) + .45', '1e9']] },
 ];
