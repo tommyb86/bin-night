@@ -2,9 +2,9 @@
 // u runs along the mall towards Edward Street, v runs across it towards Elizabeth Street, and 0,0 is the middle of Albert Street. y is up from F.
 // Whatever is drawn as something to stand on is also handed to the city as a solid, from the same numbers.
 import * as THREE from 'three';
-import { U, NOISE, Mesher } from './city.js?v=70';
-import { Kit, norm } from './landmarks-a.js?v=70';
-import { blob, taper, treeMat, ibisGeo, lam } from './models.js?v=70';
+import { U, NOISE, Mesher } from './city.js?v=71';
+import { Kit, norm } from './landmarks-a.js?v=71';
+import { blob, taper, treeMat, ibisGeo, lam } from './models.js?v=71';
 
 const X = 123.2, Z = -424.2, A = Math.atan2(-.657, .755), F = 14, cA = Math.cos(A), sA = Math.sin(A), C = h => new THREE.Color(h);
 const xz = (u, v) => [X + u * cA - v * sA, Z + u * sA + v * cA], uv = (x, z) => [(x - X) * cA + (z - Z) * sA, (z - Z) * cA - (x - X) * sA];

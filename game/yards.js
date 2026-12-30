@@ -1,8 +1,8 @@
 // Everything between a Brisbane house and its street: the fence, the drive, the letterbox, the Hills hoist out the back, and the timber
 // poles and wires down one side of the road. Built a block at a time near the bird, a few houses a frame, and thrown away behind it.
 import * as THREE from 'three';
-import { Mesher, U, NOISE } from './city.js?v=70';
-import { shade } from './lean.js?v=70';
+import { Mesher, U, NOISE } from './city.js?v=71';
+import { shade } from './lean.js?v=71';
 const C = h => new THREE.Color(h), K = o => { for (const k in o) o[k] = C(o[k]); return o; };
 const COL = K({ paling: 0x9a8d7d, paling2: 0xb09c84, picket: 0xf4f1e8, cb1: 0x6f7f68, cb2: 0xd9d0b8, cb3: 0x565c60, hedge: 0x3f6b2a, hedge2: 0x57802f, brick: 0xa85a3c, conc: 0x9f9c96, conc2: 0x8f877e, conc3: 0x7f6a5f, pole: 0x8b7b6b, arm: 0x6f6257, glass: 0x6e4a34, tank: 0xc9c3ad, tank2: 0x64765f, shed: 0xb9c4bd, shed2: 0x7f6f5e, white: 0xf2f0ea, dark: 0x25262c, alloy: 0x98a2a8, red: 0xb3261e, wheel: 0x1b1b20, tramp: 0x17191f, blue: 0x2f6fb4, van: 0xefece0, stripe: 0xd08a3a, steel: 0xa9b0b4 });
 const B = 125, R = 255, KEY = (x, z) => Math.floor(x / B) * 4096 + Math.floor(z / B);
