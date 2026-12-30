@@ -92,7 +92,7 @@ export function makeCrowd(max) {
   const patch = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP,aR;attribute vec4 iA;attribute vec3 iS,iK,iPn,iH;
       void bend(inout vec3 p,inout vec3 n){float a=0.;vec3 o=vec3(0.);
         if(aP>.5&&aP<2.5){float s=aP<1.5?1.:-1.;a=sin(iA.x)*s*iA.y*.75-iA.w*1.45;o=vec3(0.,.86,0.);}
-        else if(aP>2.5){float s=aP<3.5?1.:-1.;a=-sin(iA.x)*s*iA.y*.6-(s>0.?iA.z:max(0.,iA.z-1.))*1.35;o=vec3(0.,1.36,0.);}
+        else if(aP>2.5){float s=aP<3.5?1.:-1.;a=-sin(iA.x)*s*iA.y*.6*(s>0.?1.-min(iA.z,1.):1.)-(s>0.?iA.z:max(0.,iA.z-1.))*1.35;o=vec3(0.,1.36,0.);}
         float c=cos(a),d=sin(a);vec3 q=p-o;p=vec3(q.x,q.y*c-q.z*d,q.y*d+q.z*c)+o;n=vec3(n.x,n.y*c-n.z*d,n.y*d+n.z*c);}`)
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(normal);vec3 pq=position;bend(pq,objectNormal);').replace('#include <begin_vertex>', 'vec3 transformed=position;{vec3 nn=vec3(0.,1.,0.);bend(transformed,nn);transformed.y+=abs(cos(iA.x))*.035*iA.y-iA.w*.42;}')
       .replace('#include <color_vertex>', 'vColor=aR<.5?color:aR<1.5?iS:aR<2.5?iK:aR<3.5?iPn:iH;'); };
