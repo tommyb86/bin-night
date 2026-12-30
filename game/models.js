@@ -1,6 +1,7 @@
 // Everything with a shape: the ibis, people, food, junk, bins, trees and the hand-built landmarks.
 import * as THREE from 'three';
 import { Mesher, U } from './city.js?v=66';
+import { shapes as flora } from './flora.js?v=66';
 const C = h => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const lam = (o = {}) => new THREE.MeshLambertMaterial({ vertexColors: true, ...o });
 // A colour for each copy in a batch, kept the way the crowd keeps its shirts. three's own way (instanceColor) is what the cars were using when they went black on a phone. The batch needs a shape to itself, and everything using the material must be tinted
@@ -129,6 +130,8 @@ export const ITEMS = {
 for (const k in ITEMS) { const M = new Mesher(); ITEMS[k][2](M); const g = M.build(); g.scale(1.5, 1.5, 1.5); ITEMS[k] = { k, v: ITEMS[k][0], name: ITEMS[k][1], raw: ITEMS[k][2], geo: g }; }
 
 // ---------- street furniture ----------
+export const blob = (M, x, y, z, a, b, c, col, d = 1) => { const g = new THREE.IcosahedronGeometry(1, d), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const px = P.getX(i), py = P.getY(i), pz = P.getZ(i), k = 1 + .14 * Math.sin(px * 5 + x) * Math.cos(pz * 6 + y) + .08 * Math.sin(py * 9); P.setXYZ(i, px * k * a, py * k * b, pz * k * c); } g.computeVertexNormals(); g.translate(x, y, z);
+    const N = g.attributes.normal, o = M.p.length / 3; for (let i = 0; i < P.count; i++) { const px = P.getX(i) - x, py = P.getY(i) - y, pz = P.getZ(i) - z, l = Math.hypot(px / a, py / b, pz / c) || 1; const n = V(px / a / a, py / b / b, pz / c / c).normalize().lerp(V(N.getX(i), N.getY(i), N.getZ(i)), .16).normalize(); const sh = .72 + .38 * ((py / b) / l * .5 + .5); M.p.push(P.getX(i), P.getY(i), P.getZ(i)); M.n.push(n.x, n.y, n.z); M.c.push(col.r * sh, col.g * sh, col.b * sh); M.i.push(o + i); } };
 export function propGeos() {
   const G = {}, mk = (k, f) => { const M = new Mesher(); f(M); G[k] = M.build(); };
   const wheelie = (lid, body) => M => { const c = C(body), l = C(lid); const g = new THREE.CylinderGeometry(.41, .31, .92, 4, 1); g.rotateY(Math.PI / 4); g.scale(1, 1, 1.12); g.translate(0, .52, 0); M.geo(g.toNonIndexed(), c); M.box(0, .98, .02, .64, .07, .74, l); M.box(0, 1.05, .02, .54, .03, .62, l); M.beam([-.28, .95, -.4], [.28, .95, -.4], .06, c, 6); for (const s of [1, -1]) { const w = new THREE.CylinderGeometry(.1, .1, .07, 10); w.rotateZ(1.57); w.translate(s * .27, .1, -.25); M.geo(w, C(0x1c1a20)); } M.box(0, .55, .365, .26, .16, .02, C(0xf4efe2)); };
@@ -147,14 +150,13 @@ export function propGeos() {
     for (const x of [-1.1, 1.1]) for (const z of [-3.3, 3.3]) for (const [r, t, c] of [[.5, .36, C(0x17161b)], [.26, .39, C(0x9aa0a4)]]) { const g = new THREE.CylinderGeometry(r, r, t, r > .3 ? 14 : 8); g.rotateZ(1.57); g.translate(x, .5, z); M.geo(g, c); }
     for (const x of [-.95, .95]) { M.box(x, .95, 5.54, .5, .22, .3, d); M.box(x, .98, 5.56, .34, .15, .3, C(0xfff3cf)); M.box(x, .98, -5.56, .3, .3, .24, C(0xc91f1f)); M.beam([x * 1.2, 2.75, 5.5], [x * 1.5, 2.6, 5.9], .06, d); M.box(x * 1.5, 1.95, 5.9, .2, .62, .12, y); } });
   // trees: near versions and far blobs
-  const blob = (M, x, y, z, a, b, c, col, d = 1) => { const g = new THREE.IcosahedronGeometry(1, d), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const px = P.getX(i), py = P.getY(i), pz = P.getZ(i), k = 1 + .14 * Math.sin(px * 5 + x) * Math.cos(pz * 6 + y) + .08 * Math.sin(py * 9); P.setXYZ(i, px * k * a, py * k * b, pz * k * c); } g.computeVertexNormals(); g.translate(x, y, z);
-    const N = g.attributes.normal, o = M.p.length / 3; for (let i = 0; i < P.count; i++) { const px = P.getX(i) - x, py = P.getY(i) - y, pz = P.getZ(i) - z, l = Math.hypot(px / a, py / b, pz / c) || 1; const n = V(px / a / a, py / b / b, pz / c / c).normalize().lerp(V(N.getX(i), N.getY(i), N.getZ(i)), .16).normalize(); const sh = .72 + .38 * ((py / b) / l * .5 + .5); M.p.push(P.getX(i), P.getY(i), P.getZ(i)); M.n.push(n.x, n.y, n.z); M.c.push(col.r * sh, col.g * sh, col.b * sh); M.i.push(o + i); } };
   const BK = C(0x7a5c45);
   mk('fig', M => { M.beam([0, 0, 0], [0, 3.2, 0], .95, BK, 7); for (let i = 0; i < 5; i++) { const a = i * 1.26; M.beam([Math.sin(a) * .8, 0, Math.cos(a) * .8], [0, 1.5, 0], .28, BK, 5); M.beam([0, 2.4, 0], [Math.sin(a) * 2.6, 4.6, Math.cos(a) * 2.6], .32, BK, 5); blob(M, Math.sin(a) * 2.7, 5.1 + (i % 2) * .5, Math.cos(a) * 2.7, 2.3, 1.6, 2.3, C(i % 2 ? 0x3f6e2e : 0x4a7c33)); } blob(M, 0, 6.3, 0, 2.7, 1.7, 2.7, C(0x568a38)); });
   mk('poin', M => { M.beam([0, 0, 0], [.3, 2.4, .1], .42, BK, 6); for (let i = 0; i < 5; i++) { const a = i * 1.26 + .3; M.beam([.3, 2.3, .1], [Math.sin(a) * 2.3, 3.8, Math.cos(a) * 2.3], .16, BK, 4); blob(M, Math.sin(a) * 2.2, 4.1 + (i % 2) * .25, Math.cos(a) * 2.2, 1.9, .72, 1.9, C([0xe8442a, 0xf0582e, 0x5f8c36, 0xe23a28, 0xf26a34][i])); } blob(M, 0, 4.6, 0, 2.0, .75, 2.0, C(0xf0502c)); });
   mk('palm', M => { taper(M, [[0, 0, 0], [.15, 4, 0], [.05, 8, .1]], [.24, .16, .13], [C(0xa8957c), C(0xb9a88e), C(0x8aa05a)], 6); for (let i = 0; i < 11; i++) { const a = i * 2.4, d = i % 3 * .3, s = Math.sin(a), c = Math.cos(a), P = [[.05, 8, .1], [s * 1.2, 8.7 - d, c * 1.2], [s * 2.4, 8.3 - d * 1.6, c * 2.4], [s * 3.1, 7.2 - d * 2, c * 3.1]]; for (let k = 0; k < 3; k++) { const w = [.12, .5, .38, .04], p = P[k], q = P[k + 1], col = C(i % 2 ? 0x5f9a3a : 0x4c8634); for (const e of [1, -1]) { M.quad(p, q, [q[0] + c * w[k + 1] * e, q[1] - .22, q[2] - s * w[k + 1] * e], [p[0] + c * w[k] * e, p[1] - .14, p[2] - s * w[k] * e], col); } } } });
   mk('gum', M => { taper(M, [[0, 0, 0], [.2, 3, .1], [-.1, 6, 0], [.2, 8, .2]], [.26, .2, .15, .08], [C(0xe4d8c6), C(0xd2c0aa), C(0xe4d8c6)], 6); for (const [x, y, z, r] of [[.9, 6.6, .3, 1.6], [-1, 7.4, -.4, 1.7], [.2, 9, .5, 1.7], [.4, 7.6, -1.2, 1.4]]) { M.beam([0, y - 2.4, 0], [x, y, z], .1, C(0xd2c0aa), 4); blob(M, x, y, z, r, r * .8, r, C(0x6d8f52)); } });
   mk('far', M => { M.beam([0, 0, 0], [0, 3, 0], .5, BK, 3); blob(M, 0, 5, 0, 3.8, 2.8, 3.8, C(0xffffff), 0); });
+  mk.tree = k => { G[k].tree = true; }; flora(mk, blob, taper, ell);
   for (const k of ['poin', 'palm', 'gum', 'fig', 'far']) G[k].tree = true;
   return G;
 }
