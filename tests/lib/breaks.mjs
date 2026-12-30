@@ -36,5 +36,7 @@ export const BREAKS = [
   { id: 'shader', what: 'a slip in the graphics code', slow: true, by: ['a real browser'], swap: [['rail.js', 'totalEmissiveRadiance+=', 'totalEmisiveRadiance+=']] },
   { id: 'ghosts', what: 'parked cars are made of air', by: ['parked cars are solid'], swap: [['city.js', 'for (const c of t.still) { file(', 'for (const c of t.still) { if (0) file(']] },
   { id: 'steps', what: 'front steps are a solid block you cannot walk up', by: ['front steps'], swap: [['city.js', 'q.y1 + (q.y0 - q.y1) * Math.max(0,', 'q.y1 + 2 + 0 * Math.max(0,']] },
+  { id: 'judder', what: 'a car you drive stops and starts behind another', by: ['it keeps an even pace'], swap: [['tricks.js', "if (k.u > lim) k.u = Math.max(lim, k.u - 30 * dt);", "if (gap < 1 && k.u > on.u) return;"]] },
+  { id: 'corner', what: 'arrows point straight across the missing corner of the map', by: ['round the corner'], swap: [['game.js', "if (P.x < X === x < X) return null;", "return null;"]] },
   { id: 'long-stay', what: 'a car hits something that is not there', by: ['a car: up an empty ramp'], swap: [['tricks.js', "if (Y < k.y - 2.2 || Y > k.y + 1.6", "if (Y < k.y - 2.2 || Y > k.y + 1.6 || Math.abs(Math.round(X + Z)) % 60 < 6"]] },
 ];
