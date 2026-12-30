@@ -41,4 +41,6 @@ export const BREAKS = [
   { id: 'judder', what: 'a car you drive stops and starts behind another', by: ['it keeps an even pace'], swap: [['tricks.js', "if (k.u > lim) k.u = Math.max(lim, k.u - 30 * dt);", "if (gap < 1 && k.u > on.u) return;"]] },
   { id: 'corner', what: 'arrows point straight across the missing corner of the map', by: ['round the corner'], swap: [['game.js', "if (P.x < X === x < X) return null;", "return null;"]] },
   { id: 'long-stay', what: 'a car hits something that is not there', by: ['a car: up an empty ramp'], swap: [['tricks.js', "if (Y < k.y - 2.2 || Y > k.y + 1.6", "if (Y < k.y - 2.2 || Y > k.y + 1.6 || Math.abs(Math.round(X + Z)) % 60 < 6"]] },
+  { id: 'mall-house', what: 'the map puts a house and trees back in Queen Street Mall', by: ['nothing from the map is left'], swap: [['game.js', 'trimMall(k, ', '((a, b) => b)(k, ']] },
+  { id: 'mall-block', what: 'the cafe grows until it closes the mall', by: ['there is always a way through'], swap: [['queen-street.js', 'solid(rect(wall), g + 3.25)', 'solid(rect([18, -16, 45, 14]), g + 3.25)']] },
 ];
