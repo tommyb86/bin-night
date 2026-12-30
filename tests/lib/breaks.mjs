@@ -37,4 +37,6 @@ export const BREAKS = [
   { id: 'ghosts', what: 'parked cars are made of air', by: ['parked cars are solid'], swap: [['city.js', 'for (const c of t.still) { file(', 'for (const c of t.still) { if (0) file(']] },
   { id: 'steps', what: 'front steps are a solid block you cannot walk up', by: ['front steps'], swap: [['city.js', 'q.y1 + (q.y0 - q.y1) * Math.max(0,', 'q.y1 + 2 + 0 * Math.max(0,']] },
   { id: 'long-stay', what: 'a car hits something that is not there', by: ['a car: up an empty ramp'], swap: [['tricks.js', "if (Y < k.y - 2.2 || Y > k.y + 1.6", "if (Y < k.y - 2.2 || Y > k.y + 1.6 || Math.abs(Math.round(X + Z)) % 60 < 6"]] },
+  { id: 'mall-house', what: 'the map puts a house and trees back in Queen Street Mall', by: ['nothing from the map is left'], swap: [['game.js', 'trimMall(k, ', '((a, b) => b)(k, ']] },
+  { id: 'mall-block', what: 'the cafe grows until it closes the mall', by: ['there is always a way through'], swap: [['queen-street.js', 'solid(rect(wall), g + 3.25)', 'solid(rect([18, -16, 45, 14]), g + 3.25)']] },
 ];
