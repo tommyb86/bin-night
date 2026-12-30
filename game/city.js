@@ -1,10 +1,10 @@
 // The city: hills, river, streets, buildings and bridges, streamed in 1 km tiles around the bird, and the questions
 // the game asks of them (how high is the ground here, is this water, what is in the way).
 import * as THREE from 'three';
-import { readPools, poolAt, inWater, layPool, fenceMat, WATERY } from './pools.js?v=65';
-import { makeYards } from './yards.js?v=65';
-import { FAR, GROUND, ROOF, USE, USEC, FLATS, PATH, VERGE, code, runs, area, kitOf, kitTop, layKit, parked } from './ground.js?v=65';
-import { HOUSE, BAY, streets, plan, eaves, layEaves, layStep, NEARBY } from './houses.js?v=65';
+import { readPools, poolAt, inWater, layPool, fenceMat, WATERY } from './pools.js?v=66';
+import { makeYards } from './yards.js?v=66';
+import { FAR, GROUND, ROOF, USE, USEC, FLATS, PATH, VERGE, code, runs, area, kitOf, kitTop, layKit, parked } from './ground.js?v=66';
+import { HOUSE, BAY, streets, plan, eaves, layEaves, layStep, NEARBY } from './houses.js?v=66';
 
 export const U = { haze: { value: new THREE.Color() }, n: { value: 0 }, t: { value: 0 }, sky: { value: new THREE.Color() }, sun: { value: new THREE.Vector3(-0.88, 0.25, 0.4) }, bird: { value: new THREE.Vector3() }, hail: { value: 0 }, storm: { value: 0 }, flash: { value: 0 } };
 const C = h => new THREE.Color(h);
