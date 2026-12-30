@@ -43,4 +43,5 @@ export const BREAKS = [
   { id: 'long-stay', what: 'a car hits something that is not there', by: ['a car: up an empty ramp'], swap: [['tricks.js', "if (Y < k.y - 2.2 || Y > k.y + 1.6", "if (Y < k.y - 2.2 || Y > k.y + 1.6 || Math.abs(Math.round(X + Z)) % 60 < 6"]] },
   { id: 'mall-house', what: 'the map puts a house and trees back in Queen Street Mall', by: ['nothing from the map is left'], swap: [['game.js', 'trimMall(k, ', '((a, b) => b)(k, ']] },
   { id: 'mall-block', what: 'the cafe grows until it closes the mall', by: ['there is always a way through'], swap: [['queen-street.js', 'solid(rect(wall), g + 3.25)', 'solid(rect([18, -16, 45, 14]), g + 3.25)']] },
+  { id: 'tin-hat', what: 'the camera ends up inside a shop awning', by: ['from inside the tin'], swap: [['game.js', 'city.awnLow(cx, cz, P.y) - .45', '1e9']] },
 ];
