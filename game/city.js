@@ -4,11 +4,12 @@ import * as THREE from 'three';
 import { readPools, poolAt, inWater, layPool, fenceMat, WATERY } from './pools.js?v=66';
 import { makeYards } from './yards.js?v=66';
 import { FAR, GROUND, ROOF, USE, USEC, FLATS, PATH, VERGE, code, runs, area, kitOf, kitTop, layKit, parked } from './ground.js?v=66';
+import { FAIRY } from './season.js?v=66';
 import { HOUSE, BAY, streets, plan, eaves, layEaves, layStep, NEARBY } from './houses.js?v=66';
 
 import { SHOPS_GL, FASCIA, awn, walls } from './shops.js?v=66';
 
-export const U = { haze: { value: new THREE.Color() }, n: { value: 0 }, t: { value: 0 }, sky: { value: new THREE.Color() }, sun: { value: new THREE.Vector3(-0.88, 0.25, 0.4) }, bird: { value: new THREE.Vector3() }, hail: { value: 0 }, storm: { value: 0 }, flash: { value: 0 } };
+export const U = { haze: { value: new THREE.Color() }, n: { value: 0 }, t: { value: 0 }, sky: { value: new THREE.Color() }, sun: { value: new THREE.Vector3(-0.88, 0.25, 0.4) }, bird: { value: new THREE.Vector3() }, hail: { value: 0 }, storm: { value: 0 }, flash: { value: 0 }, xm: { value: 0 } };
 const C = h => new THREE.Color(h);
 export const WATER = 0;
 
@@ -145,10 +146,10 @@ export function buildCity(ov, scene, getTile) {
     const q = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexColors: true, uniforms: { uHz: U.haze, uN: U.n, uSun: U.sun }, vertexShader: 'varying vec3 c,n,w;void main(){c=color;n=normal;w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `precision highp float;varying vec3 c,n,w;uniform vec3 uHz,uSun;uniform float uN;\n${NOISE}void main(){vec3 N=normalize(n);if(N.y<0.)N=-N;float d=length(cameraPosition-w);vec3 k=c*(.55+1.3*max(dot(N,normalize(uSun)),0.))*(.85+.3*vn(w.xz*.004));k*=1.-uN*.8;k=mix(k,uHz,smoothstep(1500.,24000.,d)*.9);gl_FragColor=vec4(k,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` })); q.frustumCulled = false; root.add(q); }
 
   const bmat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), signs = shopSigns(); bmat.extensions = { derivatives: true };
-  bmat.onBeforeCompile = s => { s.uniforms.uN = U.n; s.uniforms.uSky = U.sky; s.uniforms.uSun = U.sun; s.uniforms.uH = U.hail; s.uniforms.uSign = { value: signs }; s.uniforms.uBird = U.bird; s.uniforms.uT = U.t;
+  bmat.onBeforeCompile = s => { s.uniforms.uN = U.n; s.uniforms.uSky = U.sky; s.uniforms.uSun = U.sun; s.uniforms.uH = U.hail; s.uniforms.uXm = U.xm; s.uniforms.uSign = { value: signs }; s.uniforms.uBird = U.bird; s.uniforms.uT = U.t;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aB;attribute float aG;varying vec4 vB;varying vec3 vW,vNw;varying float vH;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvB=aB;vH=position.y-aG;vW=position;vNw=normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vB;varying vec3 vW,vNw;varying float vH;uniform float uN,uH;uniform vec3 uSky,uSun;uniform sampler2D uSign;uniform float uT;uniform vec3 uBird;vec3 gE;\n${NOISE}\n${ROOF}\n${HOUSE}\n${AWNING}\n${SHOPS_GL}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vB;varying vec3 vW,vNw;varying float vH;uniform float uN,uH,uXm;uniform vec3 uSky,uSun;uniform sampler2D uSign;uniform float uT;uniform vec3 uBird;vec3 gE;\n${NOISE}\n${ROOF}\n${HOUSE}\n${FAIRY}\n${AWNING}\n${SHOPS_GL}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       gE=vec3(0.);float kd=floor(vB.y+.5),dist=length(vViewPosition);
       if(kd<5.){float sd=floor(vB.z*997.+.5)/997.,fh=kd<.5?3.2:kd>2.5&&kd<3.5?3.6:3.3,fy=vH/fh,fl=floor(fy),cd=kd>.5?floor(vB.x/1024.):0.,bx=floor(vB.x-cd*1024.);bool near=kd>.5&&(kd<2.5||kd>3.5||cd==1.&&vH<3.6)&&dist+36.*h21(gl_FragCoord.xy*.37)<170.;vec2 f=vec2(fract(vB.x),fract(fy));
@@ -159,7 +160,7 @@ export function buildCity(ov, scene, getTile) {
         float aa=clamp(dist*.0011,.006,.2);
         float w=smoothstep(lo.x-aa,lo.x+aa,f.x)*(1.-smoothstep(hi.x-aa,hi.x+aa,f.x))*smoothstep(lo.y-aa,lo.y+aa,f.y)*(1.-smoothstep(hi.y-aa,hi.y+aa,f.y));
         float cover=(hi.x-lo.x)*(hi.y-lo.y);w=mix(w,cover,smoothstep(450.,1300.,dist));
-        float gs=1.;if(vH>vB.w-.9)w=0.;if(kd>.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.56,.55),step(vB.w+.16,vH)*.8);if(vH<0.)w=0.;if(kd<.5)diffuseColor.rgb=house(diffuseColor.rgb,sd,dist,w,gs);else if(near){float ro=step(vB.w+.02,vH);diffuseColor.rgb=ro>.5?diffuseColor.rgb:flats(diffuseColor.rgb,sd,dist,kd,w,gs);w*=1.-ro;if(w<0.)w=0.;}
+        float gs=1.;if(vH>vB.w-.9)w=0.;if(kd>.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.56,.55),step(vB.w+.16,vH)*.8);if(vH<0.)w=0.;if(kd<.5){diffuseColor.rgb=house(diffuseColor.rgb,sd,dist,w,gs);float ud=vB.w-vH;if(uXm*uN>.05&&ud<1.&&cheer(sd)>.5){float fb=fract(vB.y*100.)*10.,fx=(vB.x-floor(vB.x/64.)*64.)*fb;gE+=fairy(sd,fx,ud-.02,clamp(fwidth(fx)*.6,.003,.5))*smoothstep(.05,.4,uN);}}else if(near){float ro=step(vB.w+.02,vH);diffuseColor.rgb=ro>.5?diffuseColor.rgb:flats(diffuseColor.rgb,sd,dist,kd,w,gs);w*=1.-ro;if(w<0.)w=0.;}
         float shop=cd==1.&&!near?step(vH,3.6):0.;
         vec3 V=normalize(cameraPosition-vW),N=normalize(vNw);if(dot(N,V)<0.)N=-N;vec3 R=reflect(-V,N);
         vec3 gl=mix(vec3(.10,.16,.22),uSky,.25+.5*smoothstep(-.1,.7,R.y));gl+=vec3(1.,.62,.3)*pow(max(dot(R,normalize(uSun)),0.),10.)*(1.-uN)*1.1;
