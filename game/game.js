@@ -1,32 +1,32 @@
 // Bin Night: you are a bin chicken, and all of inner Brisbane is yours to explore. Arcade runs are there when you want them.
 import * as THREE from 'three';
-import { buildCity, unpack, U, WATER, Mesher, NOISE } from './city.js?v=67';
-import { makeStadium } from './stadium.js?v=67';
-import { makeLandmarks } from './landmarks-a.js?v=67';
-import { makeLandmarksB, trimTile, trimFar } from './landmarks-b.js?v=67';
-import { makeSlides } from './slides.js?v=67';
-import { makeRail } from './rail.js?v=67';
-import { guide } from './guide.js?v=67';
-import { makeOld, OLD, BEAK, WAIT, CHAT } from './old.js?v=67';
-import * as MD from './models.js?v=67';
-import { plain, shade, tuft } from './lean.js?v=67';
-import { carKinds, dogGeo, stillGeo, BED } from './cars.js?v=67';
-import { makeDrive } from './drive.js?v=67';
-import { makeHud } from './hud.js?v=67';
-import { PLACES, RUNS } from './places.js?v=67';
-import { MORE, dearer, wasTo, OLDTOP, STATUE, statueAt, QUESTS, LOCALS, SKILLS, TALENTS, TRIALS, NESTS, FLOCK, JOBS, TAKEAWAY, feastCost, HATINFO, GANGS, startTurf, FMOVES, FRANKS, TIERS, GEAR, SETS, RARES, TALL, TAT, GRADES, LIDS, VOTES, MAXLV, levelOf, oldLevel, sumTo, needFor, titleOf, oddJob } from './rpg.js?v=67';
-import { KINDS, makeMate, headOf } from './mates.js?v=67';
-import { makeScrap } from './scrap.js?v=67';
-import { makeMall } from './mall.js?v=67';
-import { makeTricks } from './tricks.js?v=67';
-import { makeTrees, TREES as STYLES, COMES, NODE, FULL, GATE, bigKey } from './trees.js?v=67';
-import { BAYTURF, BAYNEXT, BAYCHIPS, BAYRING, gateway, makeBoats, makeMud } from './bay.js?v=67';
-import { makeLife } from './life.js?v=67';
-import { treeAt, avenue, farTree, petals, JAC, POIN } from './flora.js?v=67';
-import { makeBanks } from './banks.js?v=67';
-import { makeParks } from './parks.js?v=67';
-import { makeSky, heavens, TOWER } from './sky.js?v=67';
-import { wild as calls, sfx, startAudio, musicTick, isMuted, setMuted, suspend, stormSound } from './audio.js?v=67';
+import { buildCity, unpack, U, WATER, Mesher, NOISE } from './city.js?v=68';
+import { makeStadium } from './stadium.js?v=68';
+import { makeLandmarks } from './landmarks-a.js?v=68';
+import { makeLandmarksB, trimTile, trimFar } from './landmarks-b.js?v=68';
+import { makeSlides } from './slides.js?v=68';
+import { makeRail } from './rail.js?v=68';
+import { guide } from './guide.js?v=68';
+import { makeOld, OLD, BEAK, WAIT, CHAT } from './old.js?v=68';
+import * as MD from './models.js?v=68';
+import { plain, shade, tuft } from './lean.js?v=68';
+import { carKinds, dogGeo, stillGeo, BED } from './cars.js?v=68';
+import { makeDrive } from './drive.js?v=68';
+import { makeHud } from './hud.js?v=68';
+import { PLACES, RUNS } from './places.js?v=68';
+import { MORE, dearer, wasTo, OLDTOP, STATUE, statueAt, QUESTS, LOCALS, SKILLS, TALENTS, TRIALS, NESTS, FLOCK, JOBS, TAKEAWAY, feastCost, HATINFO, GANGS, startTurf, FMOVES, FRANKS, TIERS, GEAR, SETS, RARES, TALL, TAT, GRADES, LIDS, VOTES, MAXLV, levelOf, oldLevel, sumTo, needFor, titleOf, oddJob } from './rpg.js?v=68';
+import { KINDS, makeMate, headOf } from './mates.js?v=68';
+import { makeScrap } from './scrap.js?v=68';
+import { makeMall } from './mall.js?v=68';
+import { makeTricks } from './tricks.js?v=68';
+import { makeTrees, TREES as STYLES, COMES, NODE, FULL, GATE, bigKey } from './trees.js?v=68';
+import { BAYTURF, BAYNEXT, BAYCHIPS, BAYRING, gateway, makeBoats, makeMud } from './bay.js?v=68';
+import { makeLife } from './life.js?v=68';
+import { treeAt, avenue, farTree, petals, JAC, POIN } from './flora.js?v=68';
+import { makeBanks } from './banks.js?v=68';
+import { makeParks } from './parks.js?v=68';
+import { makeSky, heavens, TOWER } from './sky.js?v=68';
+import { wild as calls, sfx, startAudio, musicTick, isMuted, setMuted, suspend, stormSound } from './audio.js?v=68';
 
 const $ = id => document.getElementById(id), rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, wrapA = a => Math.atan2(Math.sin(a), Math.cos(a)), damp = (k, dt) => 1 - Math.exp(-k * dt);
@@ -34,7 +34,7 @@ const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('binnight.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('binnight.' + k, JSON.stringify(v)); } catch {} } };
 
 // ---------- the renderer ----------
-const VER = 67; // shown on the pause screen, and compared with the page on the server
+const VER = 68; // shown on the pause screen, and compared with the page on the server
 const canvas = $('gl'), hudCv = $('hud');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', ...(globalThis.__glopt || {}) }); }
@@ -70,7 +70,7 @@ function light(p) { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0])
 const GL = [0x232c33, 0x3c4a49, 0x66756a, 0xc4d2d6].map(c => new THREE.Color(c)); function gloom(k) { scene.fog.near = lerp(700, 120, k); scene.fog.far = lerp(11000, 3800, k); if (k < .002) return; const n = 1 - U.n.value * .6, f = U.flash.value, t = new THREE.Color(), mix = (c, i) => c.lerp(t.copy(GL[i]).multiplyScalar(n), k * .86); mix(skyU.top.value, 0); mix(skyU.mid.value, 1); mix(skyU.low.value, 2); mix(scene.fog.color, 2); U.haze.value.copy(scene.fog.color); mix(U.sky.value, 1); sun.color.lerp(GL[3], k * .8); sun.intensity *= 1 - k * .8; hemi.color.lerp(GL[3], k * .7); hemi.intensity = hemi.intensity * (1 - k * .3) + f * 2.6; U.n.value = Math.max(U.n.value, k * .42); }
 
 // ---------- load the city ----------
-const say = s => { $('load').textContent = s; }, getJSON = async u => { const r = await fetch(u + '?v=67'); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+const say = s => { $('load').textContent = s; }, getJSON = async u => { const r = await fetch(u + '?v=68'); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 let ov; try { ov = unpack(await getJSON('city.json')); } catch (e) { say('The city did not load. Check your connection and reload.'); throw e; }
 say('Waking the ibis'); await new Promise(r => setTimeout(r, 30));
 const city = buildCity(trimFar(ov), scene, k => getJSON('tiles/' + k + '.json').then(d => trimTile(k, d))); hud.bakeMap(city);
@@ -150,7 +150,7 @@ function lampPts() { let n = 0; pools.count = 0; for (const l of near.lamps) { i
   for (const l of LAMPS) { if (n >= LMAX) break; if (l.d >= 52000 && l.d < 2e6 || l.d < 52000 && near.lamps.indexOf(l) >= 160) lampA.setXYZ(n++, l[0], l[3] + 5.2, l[1]); } lampG.setDrawRange(0, n); lampA.needsUpdate = true; pools.instanceMatrix.needsUpdate = true; }
 
 // ---------- people ----------
-const NP = 96, crowd = MD.makeCrowd(NP + 2), folk = []; scene.add(crowd.show);
+const NP = 96, crowd = MD.makeCrowd(NP + 7), folk = []; scene.add(crowd.show);
 const OI = ['Oi!', 'My chips!', 'Not again!', 'Are you serious?', 'That was my lunch!', 'Mum! It\'s got my snag!', 'Get out of it!', 'Every single time!', 'I paid $18 for that!'], EEK = ['Argh!', 'What was that?', 'It honked at me!', 'Take it! Take it!', 'Run!'], HAND = ['chips', 'ice', 'snag', 'pie', 'pizza', 'mango', 'lam'];
 function dress(p, i) { const S = crowd.A, set = (a, c) => a.setXYZ(i, c.r, c.g, c.b); set(S.iS, p.vest ? p.vest : pick(MD.SHIRT)); set(S.iK, pick(MD.SKIN)); set(S.iPn, pick(MD.PANT)); set(S.iH, pick(MD.HAIR)); for (const k of ['iS', 'iK', 'iPn', 'iH']) S[k].needsUpdate = true; }
 for (let i = 0; i < NP; i++) { const p = { i, x: 1e6, z: 1e6, y: 0, yaw: 0, ph: rnd(6), role: 'none', s: .92 + rnd(.16) }; folk.push(p); dress(p, i); }
@@ -516,7 +516,7 @@ const TK = makeTricks({ tn: k => TR.n(k), five: k => TR.five(k), pull: t => TR.p
 function park() { let b = null, bd = 90 * 90; for (const l of LN) { if (l.b || l.w < 45) continue; if (l.bb && (P.x < l.bb[0] - 90 || P.x > l.bb[1] + 90 || P.z < l.bb[2] - 90 || P.z > l.bb[3] + 90)) continue; for (let s = 4; s < l.L - 3; s += 5) { const [x, z, a] = along(l, s), d = d2(x, z, P.x, P.z); if (d < bd && !city.blocked(x, z, gnd(x, z) + .5) && !city.blocked(x + Math.sin(a) * 4, z + Math.cos(a) * 4, gnd(x, z) + .5) && !(city.deckY(x, z) > gnd(x, z) + 1)) { bd = d; b = [x, z, a]; } } } if (b && Math.cos(b[2] - P.yaw) < 0) b[2] += Math.PI; return b; }
 const TR = makeTrees({ G, S, P, near, folk, city, scene, sfx, puff, popAt, tip, eat, ev, hint, propMat, bins: PG, gnd, park, COL: { WTR, WHT, DUST, GOLD }, lv: () => lv().lv, F: () => F, DN: () => DN.on, dirty: () => { dirty = 1; }, touch: () => touch, redraw: () => drawBins(), heat: v => heat(v), turf: () => turfEv(), honk: () => { P.honkT = 0; honk(); }, shake: v => { shake = Math.max(shake, v); }, flash: () => { W.bolt = 0; flash(false); }, strike: (x, y, z, h, w) => { fork.strike(x, y, z, h, w); fork.t = .34; U.flash.value = Math.max(U.flash.value, .3); }, leap: p => TK.leap(p), lose: (p, to) => TK.lose(p, to), say: (p, L) => popAt(p.x, (p.py || 0) + 2.5, p.z, pick(L), { say: true, l: 2.2 }), board: (k, t) => TK.board(k, t), driving: k => TK.car?.c === k, wheel: (k, dt) => TK.wheel(k, dt), carry: k => TK.carry(k) });
 
-const LIFE = makeLife({ scene, city, G, P, W: new Proxy({}, { get: (_, k) => W[k] }), near, folk, inst, setI, popAt, puff, leaf: LEAF, sfx, wild: calls, gnd, trees: () => TREES, lamps: () => near.lamps, mode: () => F || TW.raid || DN.on || G.run ? '' : G.mode, bark: (x, y, z) => { sfx.bark(); popAt(x, y, z, pick(['Woof!', 'Bork!', 'Grrr.']), { say: true }); }, quietAt: (x, z) => crowdAt(x, z) < 22 && !G.run,
+const LIFE = makeLife({ scene, city, G, P, W: new Proxy({}, { get: (_, k) => W[k] }), near, folk, inst, setI, popAt, puff, leaf: LEAF, sfx, wild: calls, gnd, trees: () => TREES, lamps: () => near.lamps, bin: { geo: PG.binG, mat: propMat }, crowd, slots: NP + 2, road: asphalt, mode: () => F || TW.raid || DN.on || G.run ? '' : G.mode, bark: (x, y, z) => { sfx.bark(); popAt(x, y, z, pick(['Woof!', 'Bork!', 'Grrr.']), { say: true }); }, quietAt: (x, z) => crowdAt(x, z) < 22 && !G.run,
   spot: (a, b, k) => { for (let i = 0; i < 12; i++) { const t = rnd(6.28), r = rnd(a, b), x = P.x + Math.sin(t) * r, z = P.z + Math.cos(t) * r; if (okSpot(x, z) && kerbGap(x, z) > k && !asphalt(x, z) && !city.noGo(x, z) && city.deckY(x, z) < -1e8 && [0, 1, 2, 3].every(j => !city.blocked(x + Math.sin(j * 1.57) * 2, z + Math.cos(j * 1.57) * 2, gnd(x, z) + .3))) return [x, z]; } return null; } });
 
 function movePlayer(dt) {
@@ -568,7 +568,7 @@ function people(dt) { const A = crowd.A.iA, M = crowd.mesh, near2 = 16900; let b
     const y = gnd(p.x, p.z) + p.sy + Math.abs(Math.sin(p.jump * 5.7)) * .5; p.py = y; qt.setFromAxisAngle(UPV, p.yaw); v3.set(p.x, y, p.z); if (p.bolt?.w) { const w = .9 * p.s; qt.multiply(qb.setFromAxisAngle(XV, p.bolt.a)); v3.set(0, -w, 0).applyQuaternion(qt); v3.x += p.x; v3.y += y + p.bolt.w; v3.z += p.z; } mt.compose(v3, qt, sc3.setScalar(p.s)); M.setMatrixAt(p.i, mt); A.setXYZW(p.i, p.ph, amp, arm, sit); }
   for (const p of folk) if (p.role === 'none') { mt.makeScale(0, 0, 0); M.setMatrixAt(p.i, mt); }
   council(dt); for (const b of [bazza, shane]) { if (!b.on && b.x < 1e5 && d2(b.x, b.z, P.x, P.z) > 6400) b.x = 1e6; const by = b.x < 1e5 ? gnd(b.x, b.z) : 0; qt.setFromAxisAngle(UPV, b.yaw); mt.compose(v3.set(b.x, by, b.z), qt, sc3.setScalar(b.s)); M.setMatrixAt(b.i, mt); A.setXYZW(b.i, b.ph, b.on ? 1 : 0, .8, 0); b.bl.visible = b.x < 1e5; b.bl.position.set(b.x, by, b.z); b.bl.rotation.y = b.yaw; }
-  M.count = NP + 2; M.instanceMatrix.needsUpdate = true; A.needsUpdate = true; }
+  M.count = NP + 7; M.instanceMatrix.needsUpdate = true; A.needsUpdate = true; }
 
 function feed(dt) { // spots lay the table, scraps fall and settle, the bird vacuums
   for (const s of near.spots) { const d = d2(s.x, s.z, P.x, P.z); if (d < 4900 && !(s.fed > G.t) && G.mode === 'play') { s.fed = G.t + (G.run ? 55 : 260); const n = s.t === 'table' ? 3 : 5; for (let i = 0; i < n; i++) { const a = i / n * 6.28, r = s.t === 'table' ? .24 : .55, k = pick(s.t === 'table' ? ['chips', 'sushi', 'pie', 'lam', 'chips'] : ['chips', 'mango', 'snag', 'lam', 'prawn', 'pizza']); drop(k, s.x + Math.sin(a) * r, s.y + (s.t === 'table' ? .78 : .05), s.z + Math.cos(a) * r, 0, 0, 0, { rest: true, own: s, a }); } } }
@@ -1002,5 +1002,5 @@ function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1
   // drop the resolution a little if the phone is struggling, and bring it back when it isn't
   if (raw < .25 && G.mode === 'play') { acc += raw; if (++cnt === 45) { const ms = acc / cnt * 1000; acc = cnt = 0; if (ms > 21 && pr > 1.1) { pr = Math.max(1.1, pr - .2); resized = true; easy = 0; } else if (ms < 17.2 && pr < maxPr && ++easy > 14) { pr = Math.min(maxPr, pr + .1); resized = true; easy = 0; } } } }
 light(.5); $('load').remove();
-bakeTurf(); globalThis.BinNight = { up2, banks, heavens, LIFE, W: () => W, TK, TR, sk, STYLES, COMES, THREE, stad, lmA, lmB, SL, old, omS, OLD, BEAK, CHAT, oldNext, perf, measure, spd, G, P, S, cam, city, tick, press, explore, travel, beginRun, warp, drawHud, renderer, scene, camera, refresh, light, folk, items: () => items, bazza, bins: () => [...BINS, ...(G.run?.bins || [])], spots: () => SPOTS, lines: () => LINES, loot, NEST, START, callBazza, tip, hud, cats, found, golds, kept, seen, PLACES, RUNS, CHIPS, MV, save, NPC, npc, QUESTS, POW, fx, quest, JUNK, talk, takeJob, claim, live, ready, trackT, setHome, S2: { eat, honk, clap, loadBay, BAY, boats, mud, get DN() { return DN; }, MD0, askDoor, goIn, comeOut, mallTick, WB, TALL, world, endBig, airlift, CN, shane, council, councilOff, stepUp, netted, cnMax, cnInfo, LOCKS, shut, startPick, clickPin, openLock, pkLv, lockNear, RB, rareIn, rares, rollLoot, lootOf, GEAR, SETS, RARES, useGear, useInfo, cdLeft, CD, putOn, wearBack, gear, setOn, backMesh, setLine, trial, trialT, passTrial, tr, feast, buy, mates, mateN, roster, flockOf, joinCard, boom, crowdAt, fresh, kerbGap, asphalt, laneGap: (x, z) => kerbGap(x, z, near.lane), walk: () => near.walk, warm: () => near.warm, TW, TURF, GANGS, owner, mine, startFight, fight: () => F, turfEv, askClaim, rent, makeCrew, canFight, canClaim, canPost, guards, guardCost, hurt, able, feedCost, askPost, SORE, safe, NB, POSTED, FT, mates, post, raidOn, raidSize, holdOdds, WALL, held, turf, W, fork, covered, findCover, storm, D, lost, wild, cars, get DR() { return DR; }, knock, nestTree, trees: () => TREES, TALENTS, SKILLS, TRIALS, NESTS, growNest, feastNear, press }, honk, wear, free1, power, pups: () => near.pups, lv, votes, offer, tell, pay };
+bakeTurf(); globalThis.BinNight = { up2, banks, heavens, LIFE, crowd, W: () => W, TK, TR, sk, STYLES, COMES, THREE, stad, lmA, lmB, SL, old, omS, OLD, BEAK, CHAT, oldNext, perf, measure, spd, G, P, S, cam, city, tick, press, explore, travel, beginRun, warp, drawHud, renderer, scene, camera, refresh, light, folk, items: () => items, bazza, bins: () => [...BINS, ...(G.run?.bins || [])], spots: () => SPOTS, lines: () => LINES, loot, NEST, START, callBazza, tip, hud, cats, found, golds, kept, seen, PLACES, RUNS, CHIPS, MV, save, NPC, npc, QUESTS, POW, fx, quest, JUNK, talk, takeJob, claim, live, ready, trackT, setHome, S2: { eat, honk, clap, loadBay, BAY, boats, mud, get DN() { return DN; }, MD0, askDoor, goIn, comeOut, mallTick, WB, TALL, world, endBig, airlift, CN, shane, council, councilOff, stepUp, netted, cnMax, cnInfo, LOCKS, shut, startPick, clickPin, openLock, pkLv, lockNear, RB, rareIn, rares, rollLoot, lootOf, GEAR, SETS, RARES, useGear, useInfo, cdLeft, CD, putOn, wearBack, gear, setOn, backMesh, setLine, trial, trialT, passTrial, tr, feast, buy, mates, mateN, roster, flockOf, joinCard, boom, crowdAt, fresh, kerbGap, asphalt, laneGap: (x, z) => kerbGap(x, z, near.lane), walk: () => near.walk, warm: () => near.warm, TW, TURF, GANGS, owner, mine, startFight, fight: () => F, turfEv, askClaim, rent, makeCrew, canFight, canClaim, canPost, guards, guardCost, hurt, able, feedCost, askPost, SORE, safe, NB, POSTED, FT, mates, post, raidOn, raidSize, holdOdds, WALL, held, turf, W, fork, covered, findCover, storm, D, lost, wild, cars, get DR() { return DR; }, knock, nestTree, trees: () => TREES, TALENTS, SKILLS, TRIALS, NESTS, growNest, feastNear, press }, honk, wear, free1, power, pups: () => near.pups, lv, votes, offer, tell, pay };
 if (!globalThis.__headless) requestAnimationFrame(t => { last = t; frame(t); });

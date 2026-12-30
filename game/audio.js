@@ -77,6 +77,14 @@ function drone(type, f, q, am, depth, d, v, rate = 1) { const t = A.currentTime,
 export const wild = {
   // the bush stone-curlew: a wail that climbs, again and again, and then falls apart. Half of Brisbane has rung the police about it
   curlew(k) { far(k, k => { const f = R(.94, 1.06); let at = 0; for (let i = 0; i < 4; i++) { const h = (1120 + i * 170) * f, L = .72 - i * .05; pipe([[0, h * .62], [L * .55, h], [L, h * .8]], .045 * k, at); at += L + .13; } for (let i = 0; i < 5; i++) { pipe([[0, 1500 * f], [.09, 1900 * f], [.2, 1250 * f]], (.042 - i * .006) * k, at, 40); at += .24; } }); },
+  // the koel, or storm bird, from before it's light: ko-el, ko-el, up and up until you're out of bed. Here from September, gone quiet by February
+  koel(k) { far(k, k => { let at = 0; for (let i = 0; i < 6; i++) { const f = 760 * 1.075 ** i; pipe([[0, f * .86], [.16, f], [.24, f * 1.02]], .05 * k, at, 0); pipe([[0, f * 1.12], [.2, f * 1.52], [.34, f * 1.5]], .06 * k, at + .27); at += .82 - i * .05; } }); },
+  crickets(k) { far(k, k => { drone('bandpass', 4500, 26, 17, .5, 12, .10 * k, 1.1); drone('bandpass', 3850, 24, 11, .5, 12, .06 * k); }); },
+  cocky(k) { far(k, k => { for (let i = 0; i < 4; i++) { const at = i * R(.4, .6), f = R(900, 1300); tone('sawtooth', f, f * 1.5, .3, .022 * k, at); tone('square', f * 1.9, f * 1.3, .28, .009 * k, at); hiss('bandpass', 2300, 1700, .3, .08 * k, 2, at); } }); },   // sulphur-crested, going over
+  plop(k) { far(k, k => { tone('sine', 420, 140, .12, .12 * k); hiss('bandpass', 900, 500, .3, .18 * k, 1, .03); }); },
+  tock(k) { far(k, k => { tone('triangle', 640, 300, .05, .16 * k); hiss('bandpass', 1500, 900, .03, .14 * k, 3); }); },   // tennis ball on willow
+  binHit(k) { far(k, k => { tone('triangle', 170, 90, .22, .2 * k); hiss('lowpass', 700, 200, .2, .3 * k); }); },
+  bang(k) { far(k, k => { hiss('lowpass', 420 + 900 * k, 60, 1.1, .5 * k, .6); tone('sine', 95, 38, .5, .3 * k); if (k > .25 && Math.random() < .5) for (let i = 0; i < 9; i++) hiss('highpass', 3500, 2500, .02, .10 * k, 1, .5 + R(0, .8)); }); },
   gecko(k) { far(k, k => { const n = 5 + Math.floor(R(0, 3)), f = R(.9, 1.1); for (let i = 0; i < n; i++) { tone('square', 2300 * f, 1500 * f, .028, .032 * k, i * .13); hiss('bandpass', 3000 * f, 2000 * f, .03, .09 * k, 4, i * .13); } }); },
   lorikeets(k) { far(k, k => { for (let i = 0; i < 7; i++) { const f = R(2500, 3900), at = R(0, .5); tone('sawtooth', f, f * R(.72, 1.25), R(.05, .11), .017 * k, at); tone('triangle', f * 1.02, f * R(.8, 1.2), R(.05, .1), .03 * k, at); } }); },
   cicadas(k) { far(k, k => { drone('bandpass', R(4100, 4900), 9, 92, .5, 9, .10 * k, 1.2); drone('bandpass', 6900, 12, 118, .45, 9, .05 * k, 1.4); }); },
