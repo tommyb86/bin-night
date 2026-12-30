@@ -1,6 +1,7 @@
 // Everything with a shape: the ibis, people, food, junk, bins, trees and the hand-built landmarks.
 import * as THREE from 'three';
 import { Mesher, U } from './city.js?v=65';
+import { plain, shade } from './lean.js?v=65';
 const C = h => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const lam = (o = {}) => new THREE.MeshLambertMaterial({ vertexColors: true, ...o });
 // A colour for each copy in a batch, kept the way the crowd keeps its shirts. three's own way (instanceColor) is what the cars were using when they went black on a phone. The batch needs a shape to itself, and everything using the material must be tinted
@@ -86,8 +87,6 @@ export function makeCrowd(max) {
   cap(0, 1.52, 0, .055, .06); mark(0, 2); ell(M, 0, 1.69, .01, .125, .15, .135, W, 12, 9); mark(0, 2); ell(M, 0, 1.745, -.025, .142, .128, .142, W, 12, 7); mark(0, 4);
   for (const s of [1, -1]) { ell(M, s * .048, 1.7, .137, .018, .022, .01, C(0x1d1820), 6, 5); mark(0, 0); cap(s * .245, 1.29, 0, .052, .14); mark(s > 0 ? 3 : 4, 1); cap(s * .25, 1.05, .01, .043, .3); mark(s > 0 ? 3 : 4, 2); }
   const g = M.build(); g.setAttribute('aP', new THREE.Float32BufferAttribute(part, 1)); g.setAttribute('aR', new THREE.Float32BufferAttribute(role, 1));
-  const inst = n => { const a = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
-  const A = { iA: inst(4), iS: inst(3), iK: inst(3), iPn: inst(3), iH: inst(3) }; for (const k in A) g.setAttribute(k, A[k]);
   const patch = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP,aR;attribute vec4 iA;attribute vec3 iS,iK,iPn,iH;
       void bend(inout vec3 p,inout vec3 n){float a=0.;vec3 o=vec3(0.);
         if(aP>.5&&aP<2.5){float s=aP<1.5?1.:-1.;a=sin(iA.x)*s*iA.y*.75-iA.w*1.45;o=vec3(0.,.86,0.);}
@@ -96,9 +95,16 @@ export function makeCrowd(max) {
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(normal);vec3 pq=position;bend(pq,objectNormal);').replace('#include <begin_vertex>', 'vec3 transformed=position;{vec3 nn=vec3(0.,1.,0.);bend(transformed,nn);transformed.y+=abs(cos(iA.x))*.035*iA.y-iA.w*.42;}')
       .replace('#include <color_vertex>', 'vColor=aR<.5?color:aR<1.5?iS:aR<2.5?iK:aR<3.5?iPn:iH;'); };
   const mat = lam(); mat.onBeforeCompile = patch;
-  const q = new THREE.InstancedMesh(g, mat, max); q.castShadow = true; q.frustumCulled = false; q.count = 0;
-  const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP;attribute vec4 iA;`).replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.y-=iA.w*.42;'); }; q.customDepthMaterial = dm;
-  return { mesh: q, A };
+  const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP;attribute vec4 iA;`).replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.y-=iA.w*.42;'); };
+  // Two batches: the full person up close and a plainer one further off. Only people who are really there are drawn, nearest first, and only the near ones throw a shadow
+  const look = Array.from({ length: max }, () => new Float32Array(12)), list = [], batch = shape => { const inst = n => new THREE.InstancedBufferAttribute(new Float32Array(max * n), n).setUsage(THREE.DynamicDrawUsage), A = { iA: inst(4), iS: inst(3), iK: inst(3), iPn: inst(3), iH: inst(3) }; for (const k in A) shape.setAttribute(k, A[k]);
+    const q = shade(new THREE.InstancedMesh(shape, mat, max)); q.instanceMatrix.setUsage(THREE.DynamicDrawUsage); q.castShadow = true; q.frustumCulled = false; q.count = 0; q.customDepthMaterial = dm; return { q, A, who: new Int32Array(max).fill(-1) }; }, all = [batch(g), batch(plain(g, .05))], root = new THREE.Group(); root.add(all[0].q, all[1].q);
+  const has = Array.from({ length: max }, (_, i) => ({ i, m: new THREE.Matrix4(), a: [0, 0, 0, 0], d: 0, e: 0 }));
+  return { mesh: root, all, dress(i, s, k, p, h) { [s, k, p, h].forEach((c, n) => c.toArray(look[i], n * 3)); for (const b of all) for (let j = 0; j < max; j++) if (b.who[j] === i) b.who[j] = -1; },
+    // d: how far from the camera, squared. e: how far from the bird, squared
+    put(i, m, x, y, z, w, d, e) { const h = has[i]; h.m.copy(m); h.a[0] = x; h.a[1] = y; h.a[2] = z; h.a[3] = w; h.d = d; h.e = e; list.push(h); },
+    draw() { list.sort((a, b) => a.e - b.e); for (const b of all) { b.q.count = 0; b.q.cast = 0; } for (const h of list) { const b = all[h.d < 1000 ? 0 : 1], n = b.q.count++; if (h.e < 4600) b.q.cast = n + 1; b.q.setMatrixAt(n, h.m); b.A.iA.setXYZW(n, h.a[0], h.a[1], h.a[2], h.a[3]); if (b.who[n] !== h.i) { b.who[n] = h.i; const l = look[h.i]; b.A.iS.setXYZ(n, l[0], l[1], l[2]); b.A.iK.setXYZ(n, l[3], l[4], l[5]); b.A.iPn.setXYZ(n, l[6], l[7], l[8]); b.A.iH.setXYZ(n, l[9], l[10], l[11]); b.A.iS.needsUpdate = b.A.iK.needsUpdate = b.A.iPn.needsUpdate = b.A.iH.needsUpdate = true; } }
+      for (const b of all) { b.q.visible = b.q.count > 0; b.q.instanceMatrix.needsUpdate = b.A.iA.needsUpdate = true; } list.length = 0; } };
 }
 export const SKIN = [0xf0c6a0, 0xe0a878, 0xb97a4e, 0x8a5636, 0x5e3a28, 0xf6d5b5].map(C), HAIR = [0x2a1d18, 0x5a3a22, 0xc79a4a, 0x8c8780, 0x9c4a24, 0x151217].map(C), SHIRT = [0xe8503a, 0xffc21a, 0x2f8fc4, 0xf4efe2, 0x6b1230, 0x3aa87a, 0xf08a9c, 0x35427a, 0xff8f3a, 0x8a6cc4].map(C), PANT = [0x35427a, 0x2e2b33, 0xb79f78, 0x5d6a78, 0x7d8f5a, 0xd9cdb8].map(C);
 

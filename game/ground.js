@@ -98,3 +98,20 @@ export function* parked(P, q, ground, clear) { const a = q * D, c = Math.cos(a),
       let ok = true; for (const [e, f] of [[-1.1, -2.4], [1.1, -2.4], [1.1, 2.4], [-1.1, 2.4]]) if (!on((u + e) * c - (v + f) * n, (u + e) * n + (v + f) * c)) { ok = false; break; } if (!ok || !clear(X, Z)) continue;
       const s = h2(i, j + row), C2 = Math.cos(a), S2 = Math.sin(a), pt = (e, f) => [X + e * C2 - f * S2, Z + e * S2 + f * C2], y = ground(X, Z); out.push({ x: X, z: Z, y, a: -a + (h2(j, i) < .3 ? Math.PI : 0) + (r * 91 % 1 - .5) * .05, k: s < .46 ? 0 : s < .66 ? 1 : s < .8 ? 2 : s < .9 ? 3 : 4, p: [...pt(-.85, -2), ...pt(.85, -2), ...pt(.85, 2), ...pt(-.85, 2)] }); } }
   return out; }
+
+// ---------- town from a long way off, and what's under the bird for the moment before its own streets arrive ----------
+// streets, house lots with their roofs and trees between, laid out a little differently every half kilometre, as the real suburbs are
+export const FAR = `float farE=0.;
+vec3 farTown(vec2 p,vec3 c,float dist){vec2 R=floor(p/520.);float a=h21(R+3.)*1.4-.7,cs=cos(a),sn=sin(a);vec2 q=vec2(p.x*cs-p.y*sn,p.x*sn+p.y*cs);
+  float shop=smoothstep(.015,.05,c.b-c.r),fine=1.-smoothstep(1100.,2600.,dist),soft=.4+dist*.0022;
+  vec2 lot=mix(vec2(17.,33.),vec2(44.,33.),step(.5,shop)),id=floor(q/lot),f=(fract(q/lot)-.5)*lot;float h=h21(id+R*7.),h2=h21(id+41.);
+  vec3 yard=mix(c,vec3(.155,.235,.075),.55*(1.-shop)),leaf=vec3(.075,.15,.035),o=mix(yard,leaf,(1.-shop*.8)*smoothstep(.5,.62,vn(p*.085)*.6+vn(p*.021)*.4));
+  vec2 hs=lot*vec2(.36,.26)*(.8+.35*h2),e=abs(f-vec2(0.,(h2-.5)*5.))-hs;float house=(1.-smoothstep(-soft,soft,max(e.x,e.y)))*step(.06,h);
+  vec3 roof=h<.42?vec3(.50,.52,.50):h<.62?vec3(.66,.64,.58):h<.82?vec3(.42,.12,.065):vec3(.20,.27,.24);if(shop>.5)roof=h<.55?vec3(.42,.42,.40):h<.8?vec3(.60,.59,.55):vec3(.30,.31,.33);
+  o=mix(o,roof*(h2<.5?(f.x>0.?.84:1.08):(f.y-(h2-.5)*5.>0.?.84:1.08)),house);
+  vec2 s=abs(vec2(fract(q.x/(lot.x*8.))*lot.x*8.,fract(q.y/66.)*66.)-vec2(0.));s=min(s,vec2(lot.x*8.,66.)-s);float rd=1.-smoothstep(4.6-soft,4.6+soft,min(s.x,s.y));o=mix(o,vec3(.13,.13,.14),rd);
+  // too far off for single houses: a grain of roofs and treetops, each bit a few houses wide
+  vec2 big=floor(q/vec2(34.,33.));float m=h21(big+5.),g2=1.-smoothstep(3200.,6500.,dist);vec3 bit=m<.36?mix(yard,leaf,.75):m<.58?yard:m<.78?vec3(.52,.50,.45):m<.9?vec3(.40,.15,.09):vec3(.33,.35,.33);
+  vec3 avg=mix(mix(mix(yard,leaf,.45),vec3(.43,.36,.30),.3),bit,(.25+.6*g2)*(1.-shop*.4))*(.84+.32*vn(p*.013));
+  float lamp=1.-smoothstep(1.2,3.+soft*2.,length(vec2(min(s.x,s.y),(fract((s.x<s.y?q.y:q.x)/38.)-.5)*38.)));farE=lamp*(1.-smoothstep(2400.,5200.,dist))+house*step(.7,h2)*.10*fine+.03*(1.-fine);
+  return mix(avg,o*(.88+.24*vn(p*.02)),fine);}`;
