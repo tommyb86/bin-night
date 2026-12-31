@@ -1,8 +1,8 @@
 // Three birds to be. Every move still comes with its level; the points go into a tree and change how you play.
 // There are points for one tree and a good look at a second. Each bird remembers how you spent them, and you swap at your nest.
 import * as THREE from 'three';
-import { garboGeo, garboBox, garboLoad, garboArm, gripped, HINGE } from './cars.js?v=73';
-import { MAXLV } from './rpg.js?v=73';
+import { garboGeo, garboBox, garboLoad, garboArm, gripped, HINGE } from './cars.js?v=74';
+import { MAXLV } from './rpg.js?v=74';
 
 // the levels each move turns up at, and gets better at. One thing every level, all the way up
 export const COMES = { wing: [2, 10, 21], beak: [3, 12, 24], lungs: [4, 13, 27], gut: [5, 15, 30], eyes: [7, 17, 33], feet: [42, 45, 50], hand: [52, 55, 59], straw: [6, 9], warm: [8, 19], sling: [11, 22], surf: [14, 25], boom: [16, 28], skim: [18, 31], swoop: [20, 34], nose: [23, 36], flock: [26, 37], gust: [29, 38], night: [32, 39], kite: [35, 40], hitch: [41, 44], bomb: [43, 47], bowl: [46, 49], possum: [48, 54], shark: [51, 57], toll: [53, 58], gnome: [56, 60] };
@@ -94,8 +94,6 @@ export function makeTrees(c) {
   T.bar = () => on === 1 && load.n ? { s: `In the truck: ${n0(c.worth(load.v))}`, f: 1 - Math.exp(-load.n / 11), c: TREES[1].css } : null;
   // how far a car on this street should tuck in to its left to let the truck by. half: half the road. o: where in it the car's lane is
   T.give = (k, half, o) => { if (!truck.on || truck.st || truck.slow > 5) return 0; const sn = Math.sin(truck.a), cs = Math.cos(truck.a), dx = k.x - truck.x, dz = k.z - truck.z, f = dx * sn + dz * cs, l = dx * cs - dz * sn; if (Math.abs(l) > 13 || f < -7 || f > 34 + truck.u * 2 || Math.abs(k.y - truck.y) > 5 || Math.abs(Math.cos(k.a - truck.a)) < .6) return 0; if (!(k.after > G.t) && f < 30 && f > 5) { k.after = G.t + 30; if (Math.random() < .4) say({ x: k.x, z: k.z, py: k.y }, AFTER); } const s = o < -.1 ? -1 : 1, was = k.off || 0, lat = l * (Math.cos(k.a - truck.a) > 0 ? 1 : -1), S = truck.half + k.half + .45, near1 = f < 24 && f > -5, tuck = s * Math.max(0, half + (half < 3.4 ? .9 : .35) - k.half - Math.abs(o)); if (near1 && f < 15 && lat * s < -.5) return Math.max(-half - 1.5, Math.min(half + 1.5, was - s * Math.max(0, S + lat * s))) || .01; const more = near1 ? was + s * Math.max(0, S - lat * s) : tuck; return s * Math.min(Math.max(tuck * s, more * s), half + 1 - Math.abs(o)) || .01; };   // two wheels up on the footpath if that's what it takes
-  // is a car about to run into the side of it?
-  T.wall = k => { if (!truck.on || Math.abs(k.x - truck.x) > 16 || Math.abs(k.z - truck.z) > 16 || Math.abs(k.y - truck.y) > 4) return false; const sn = Math.sin(truck.a), cs = Math.cos(truck.a); return [1, 2.4].some(e => { const dx = k.x + Math.sin(k.a) * (k.n + e) - truck.x, dz = k.z + Math.cos(k.a) * (k.n + e) - truck.z; return Math.abs(dx * sn + dz * cs) < truck.n + .3 && Math.abs(dx * cs - dz * sn) < truck.half + k.half * .8; }); };
   // it eases round whoever is still in the way
   function weave() { const w = c.seat(), sn = Math.sin(truck.a), cs = Math.cos(truck.a); if (!w?.mag) return; let d = 0, near1 = 99; for (const o of c.cars) { if (!o.l || o.a === undefined || Math.abs(o.y - truck.y) > 3) continue; const dx = o.x - truck.x, dz = o.z - truck.z, f = dx * sn + dz * cs, l = dx * cs - dz * sn, gap = truck.half + o.half + .4 - Math.abs(l); if (f < 0 || f > 9 + truck.u * 1.2 || gap <= 0 || f > near1) continue; near1 = f; d = -(Math.sign(l) || 1) * Math.min(.5, Math.atan(gap / Math.max(3, f - 5)) * 1.4); } if (d && Math.cos(w.want - truck.a) > .5) w.want += d; }
   // no reaching through houses
