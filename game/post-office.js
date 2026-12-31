@@ -1,7 +1,7 @@
 // Post Office Square: a sloping lawn over a food court, between Anzac Square and the old post office. It has a promenade over Adelaide Street, General Glasgow on his black plinth, a steel drum in a round court, and ibises after somebody's lunch.
 // The outlines are from the map and the rest is from photos. How the food court is laid out, and the names of its shops, are made up.
-import { K, C, F, PT, RING, RY, ARC, HALL, DEEP, PO, EDGE, pathY, lawnA, lawnB, surf, hallAt, hyp, lerp } from './square-ground.js?v=76';
-import { taper, blob } from './models.js?v=76';
+import { K, C, F, PT, RING, RY, ARC, HALL, DEEP, PO, EDGE, pathY, lawnA, lawnB, surf, hallAt, hyp, lerp } from './square-ground.js?v=77';
+import { taper, blob } from './models.js?v=77';
 
 const PINK = C(0xc6a48e), CONC = C(0xcfc5b4), DARK = C(0x1c1f22), STEEL = C(0xb9bab6), GREEN = C(0x17362b), WHITE = C(0xf1efe9), RED = C(0xb3202c), TILE = C(0xb8a48c), BLACK = C(0x17181b), ART0 = 456;
 const FOOD = [['NOODLES', '#b3202c', '#ffe9b8'], ['KEBABS', '#1f6b3a', '#fff2cf'], ['SUSHI', '#f4efe4', '#1c1c1e'], ['CURRIES', '#c9761b', '#fff6dc'], ['ROASTS', '#5a2a18', '#ffd98c'], ['JUICE', '#e8891c', '#ffffff'], ['PIES', '#20355e', '#ffd34d'], ['SALADS', '#3c7a2c', '#f3ffe0'], ['LAKSA', '#8d1f4e', '#ffe2b0'], ['COFFEE', '#2c211b', '#f1dcc0']];
