@@ -11,7 +11,7 @@ import { makeConcourse, ROOMS, FRONT, DOORS, CE, cut, bridge, nearBridge } from 
 
 const X = 218.82, Z = -823.38, A = -.70008, F = 29.5, cA = Math.cos(A), sA = Math.sin(A), C = h => new THREE.Color(h);
 const xz = (u, v) => [X + u * cA - v * sA, Z + u * sA + v * cA], uv = (x, z) => [(x - X) * cA + (z - Z) * sA, (z - Z) * cA - (x - X) * sA];
-const K = { plain: 0, stone: 1, glass: 2, brick: 3, low: 4, high: 5, wide: 6, hotel: 7, bands: 8, lamp: 9, mosaic: 10, check: 11, soffit: 12, beams: 13, tile: 14, rust: 15, tin: 16, copper: 17, clock: 18, posts: 19, bars: 20, poster: 21, panel: 22, inside: 23, steps: 24, dome: 25, front: 26, twin: 27, ballast: 28, water: 29, render: 30, ceil: 31, jacket: 32, timber: 33, floor: 34 };
+const K = { plain: 0, stone: 1, glass: 2, brick: 3, low: 4, high: 5, wide: 6, hotel: 7, bands: 8, lamp: 9, mosaic: 10, check: 11, soffit: 12, beams: 13, tile: 14, rust: 15, tin: 16, copper: 17, clock: 18, posts: 19, bars: 20, poster: 21, panel: 22, inside: 23, steps: 24, dome: 25, front: 26, twin: 27, ballast: 28, water: 29, render: 30, ceil: 31, jacket: 32, timber: 33, floor: 34, sky: 35 };
 // the hall: from its west wall to where it opens to the sky by Creek Street, and from behind the old building to under the hotel
 const WEST = -45, EAST = 77.8, SOUTH = -15.2, NORTH = -71.3, LID = 9.6, LIDT = 10.6, BAY = 24.7 / 8;
 // the six lines, from Ann Street back, as rail.json has them
@@ -84,6 +84,7 @@ const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.Doub
     else if(k==32.){float a=vS.x*.55;q*=.55+.75*pow(vn(vec2(a*3.,vL.y*.35)),2.)+.45*pow(abs(sin(a+1.)),6.);q*=1.-.5*step(.97,fract(vS.x/8.));gE=q*(.22+.35*uN);}
     else if(k==33.){q*=.82+.3*vn(vec2(vS.x*.9+vS.y*9.,vL.y*2.));q*=1.-near*.35*step(.94,fract(vS.x/.9));gE=q*(.25+.4*uN);}
     else if(k==34.){vec2 w=vS.xy/vec2(.72,.36);float r=floor(w.y);w.x+=.5*r;vec2 i=vec2(floor(w.x),r),f=fract(w);float a=mod(i.x+floor(r*.5),2.);q=mix(vec3(.40,.385,.36),vec3(.135,.088,.072),mix(.5,a,mid))*(.86+.28*h21(i)*near);q*=1.-near*.3*max(step(.97,f.x),step(.94,f.y));vec3 e=normalize(vViewPosition);q+=vec3(.20,.21,.23)*pow(1.-abs(e.y),3.)*.35;gE=q*(.3+.4*uN);}
+    else if(k==35.){vec3 c=mix(uSky*1.1+.18,vec3(.012,.018,.045)+uSky*.25,uN);q*=.1;gE=c*(.9+.15*vn(vL.xz*.35));}
     diffuseColor.rgb=q;}`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gE;'); };
 
 // ---------- the signs, all on one picture ----------
