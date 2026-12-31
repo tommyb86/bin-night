@@ -81,10 +81,10 @@ export function bake(g) { g.updateMatrixWorld(true); const M = new Mesher(), v =
 export function makeCrowd(max) {
   const build = lo => { const M = new Mesher(), part = [], role = []; const mark = (p, r) => { while (part.length < M.p.length / 3) { part.push(p); role.push(r); } }, W = C(0xffffff);
   // roles: 0 as drawn, 1 shirt, 2 skin, 3 pants, 4 hair. parts: 0 body, 1/2 thighs, 3/4 arms, 5/6 shins and shoes
-  const cap = (x, y, z, r, h) => { const g = new THREE.CapsuleGeometry(r, h, lo ? 1 : 3, lo ? 5 : 8); g.translate(x, y, z); M.geo(g, W); };
+  const cap = (x, y, z, r, h) => { const g = new THREE.CapsuleGeometry(r, h, lo ? 1 : 2, lo ? 5 : 7); g.translate(x, y, z); M.geo(g, W); };
   for (const s of [1, -1]) { const leg = (y, h, p) => { const g = lo ? new THREE.CylinderGeometry(.078, .078, h + .13, 4, 1, true) : new THREE.CapsuleGeometry(.078, h, 1, 7); g.translate(s * .1, y, 0); M.geo(g, W); mark(p, 3); }; leg(.64, .28, s > 0 ? 1 : 2); leg(.3, .28, s > 0 ? 5 : 6); M.box(s * .1, 0, .04, .12, .09, .27, C(0x3b3440)); mark(s > 0 ? 5 : 6, 0); }
-  { const g = new THREE.CapsuleGeometry(.185, .36, lo ? 1 : 4, lo ? 7 : 10); g.scale(1.05, 1, .72); g.translate(0, 1.17, 0); M.geo(g, W); mark(0, 1); }
-  cap(0, 1.52, 0, .055, .06); mark(0, 2); ell(M, 0, 1.69, .01, .125, .15, .135, W, lo ? 7 : 12, lo ? 5 : 9); mark(0, 2); ell(M, 0, 1.745, -.025, .142, .128, .142, W, lo ? 7 : 12, lo ? 4 : 7); mark(0, 4);
+  { const g = new THREE.CapsuleGeometry(.185, .36, lo ? 1 : 2, lo ? 7 : 10); g.scale(1.05, 1, .72); g.translate(0, 1.17, 0); M.geo(g, W); mark(0, 1); }
+  cap(0, 1.52, 0, .055, .06); mark(0, 2); ell(M, 0, 1.69, .01, .125, .15, .135, W, lo ? 7 : 11, lo ? 5 : 8); mark(0, 2); ell(M, 0, 1.745, -.025, .142, .128, .142, W, lo ? 7 : 11, lo ? 4 : 6); mark(0, 4);
   for (const s of [1, -1]) { if (!lo) ell(M, s * .048, 1.7, .137, .018, .022, .01, C(0x1d1820), 6, 5); mark(0, 0); cap(s * .245, 1.29, 0, .052, .14); mark(s > 0 ? 3 : 4, 1); cap(s * .25, 1.05, .01, .043, .3); mark(s > 0 ? 3 : 4, 2); }
   const g = M.build(); g.setAttribute('aP', new THREE.Float32BufferAttribute(part, 1)); g.setAttribute('aR', new THREE.Float32BufferAttribute(role, 1)); return g; };
   const inst = n => { const a = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
@@ -101,10 +101,12 @@ export function makeCrowd(max) {
   // A is everybody. Each frame only the ones in view are copied into the two that get drawn: near ones whole, far ones with a third of the corners
   const q = { instanceMatrix: inst(16), count: 0, setMatrixAt(i, m) { m.toArray(q.instanceMatrix.array, i * 16); } }, show = new THREE.Group();
   const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); dm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP;attribute vec4 iA;`).replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.y-=iA.w*.42;'); };
-  const DR = [0, 1].map(lo => { const g = build(lo), S = set(); for (const k in S) g.setAttribute(k, S[k]); const m = new THREE.InstancedMesh(g, mat, max); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = true; m.frustumCulled = false; m.count = 0; m.customDepthMaterial = dm; show.add(m); return { m, S }; });
+  // the near ones are drawn whole, but what throws their shadow is the simple shape: nobody can tell, and it is a fifth of the work
+  const shy = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const DR = [0, 1, 2].map(lo => { const g = build(lo), S = set(); for (const k in S) g.setAttribute(k, S[k]); const m = new THREE.InstancedMesh(g, lo === 2 ? shy : mat, max); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = lo > 0; m.frustumCulled = false; m.count = 0; m.customDepthMaterial = dm; show.add(m); return { m, S }; });
   const fr = new THREE.Frustum(), pm = new THREE.Matrix4(), sp = new THREE.Sphere(V(0, 0, 0), 9);
   const draw = cam => { cam.updateMatrixWorld(); fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const a = q.instanceMatrix.array, c = cam.position; for (const d of DR) d.m.count = 0;
-    for (let i = 0; i < q.count; i++) { const o = i * 16; if (!a[o + 5]) continue; sp.center.set(a[o + 12], a[o + 13] + 1, a[o + 14]); if (!fr.intersectsSphere(sp)) continue; const d = DR[sp.center.distanceToSquared(c) < 676 ? 0 : 1], n = d.m.count++, M = d.m.instanceMatrix.array; for (let j = 0; j < 16; j++) M[n * 16 + j] = a[o + j]; for (const k in A) { const s = A[k], t = d.S[k].array, z = s.itemSize; for (let j = 0; j < z; j++) t[n * z + j] = s.array[i * z + j]; } }
+    for (let i = 0; i < q.count; i++) { const o = i * 16; if (!a[o + 5]) continue; sp.center.set(a[o + 12], a[o + 13] + 1, a[o + 14]); const far = sp.center.distanceToSquared(c); if (far > 28900) continue; if (!fr.intersectsSphere(sp)) continue; for (const w of far < 484 ? [0, 2] : [1]) { const d = DR[w], n = d.m.count++, M = d.m.instanceMatrix.array; for (let j = 0; j < 16; j++) M[n * 16 + j] = a[o + j]; for (const k in A) { const s = A[k], t = d.S[k].array, z = s.itemSize; for (let j = 0; j < z; j++) t[n * z + j] = s.array[i * z + j]; } } }
     for (const d of DR) { d.m.visible = d.m.count > 0; if (d.m.count) { d.m.instanceMatrix.needsUpdate = true; for (const k in d.S) d.S[k].needsUpdate = true; } } };
   return { mesh: q, A, show, draw };
 }
@@ -131,7 +133,7 @@ export const ITEMS = {
 for (const k in ITEMS) { const M = new Mesher(); ITEMS[k][2](M); const g = M.build(); g.scale(1.5, 1.5, 1.5); ITEMS[k] = { k, v: ITEMS[k][0], name: ITEMS[k][1], raw: ITEMS[k][2], geo: g }; }
 
 // ---------- street furniture ----------
-export const blob = (M, x, y, z, a, b, c, col, d = 1) => { const g = new THREE.IcosahedronGeometry(1, d), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const px = P.getX(i), py = P.getY(i), pz = P.getZ(i), k = 1 + .14 * Math.sin(px * 5 + x) * Math.cos(pz * 6 + y) + .08 * Math.sin(py * 9); P.setXYZ(i, px * k * a, py * k * b, pz * k * c); } g.computeVertexNormals(); g.translate(x, y, z);
+export const blob = (M, x, y, z, a, b, c, col, d = 1) => { const g = M.lo && !d ? new THREE.OctahedronGeometry(1) : new THREE.IcosahedronGeometry(1, M.lo ? 0 : d), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const px = P.getX(i), py = P.getY(i), pz = P.getZ(i), k = 1 + .14 * Math.sin(px * 5 + x) * Math.cos(pz * 6 + y) + .08 * Math.sin(py * 9); P.setXYZ(i, px * k * a, py * k * b, pz * k * c); } g.computeVertexNormals(); g.translate(x, y, z);
     const N = g.attributes.normal, o = M.p.length / 3; for (let i = 0; i < P.count; i++) { const px = P.getX(i) - x, py = P.getY(i) - y, pz = P.getZ(i) - z, l = Math.hypot(px / a, py / b, pz / c) || 1; const n = V(px / a / a, py / b / b, pz / c / c).normalize().lerp(V(N.getX(i), N.getY(i), N.getZ(i)), .16).normalize(); const sh = .72 + .38 * ((py / b) / l * .5 + .5); M.p.push(P.getX(i), P.getY(i), P.getZ(i)); M.n.push(n.x, n.y, n.z); M.c.push(col.r * sh, col.g * sh, col.b * sh); M.i.push(o + i); } };
 export function propGeos() {
   const G = {}, mk = (k, f) => { const M = new Mesher(); f(M); G[k] = M.build(); };
