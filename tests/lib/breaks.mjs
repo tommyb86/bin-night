@@ -46,4 +46,6 @@ export const BREAKS = [
   { id: 'mall-house', what: 'the map puts a house and trees back in Queen Street Mall', by: ['nothing from the map is left'], swap: [['game.js', 'trimMall(k, ', '((a, b) => b)(k, ']] },
   { id: 'mall-block', what: 'the cafe grows until it closes the mall', by: ['there is always a way through'], swap: [['queen-street.js', 'solid(rect(wall), g + 3.25)', 'solid(rect([18, -16, 45, 14]), g + 3.25)']] },
   { id: 'tin-hat', what: 'the camera ends up inside a shop awning', by: ['from inside the tin'], swap: [['game.js', 'city.awnLow(cx, cz, P.y) + .45', '1e9']] },
+  { id: 'beaks-corner', what: 'Hungry Beak\'s goes back to the wrong corner', by: ['on the Uptown corner'], swap: [['old.js', 'x: 119.8, z: -408.1', 'x: 144.2, z: -429.4']] },
+  { id: 'beaks-awning', what: 'the map hangs its own awnings through Hungry Beak\'s', by: ['land on its awning'], swap: [['city.js', '|| city.bare?.(mx, mz)', '']] },
 ];

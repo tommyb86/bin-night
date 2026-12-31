@@ -106,7 +106,7 @@ export const LOCALS = [
   { k: 'miner', name: 'Nev', what: 'a noisy miner', where: 'Nundah Village', x: 3560, z: -7960, s: 2 },
   { k: 'pigeon', name: 'Noelene', what: 'a pigeon', where: 'Chermside', x: 1000, z: -9960, s: 2 },
   { k: 'kookaburra', name: 'Duke', what: 'a kookaburra', where: '7th Brigade Park', x: 1511, z: -10410, s: 1.8 },
-  { k: 'crow', name: 'Raven', what: 'an emo crow', where: 'Hungry Beak\'s, Queen Street Mall', x: 136, z: -427, s: 1.9 },
+  { k: 'crow', name: 'Raven', what: 'an emo crow', where: 'Hungry Beak\'s, Queen Street Mall', x: 122.3, z: -415.2, s: 1.9 },
 ];
 export const VOTES = 8;
 // t: what counts. n: how many. at: places to go to, in any order. hat, pt: extra rewards.
