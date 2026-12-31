@@ -5,7 +5,7 @@ import { U, NOISE, Mesher } from './city.js?v=76';
 import { Kit } from './landmarks-a.js?v=76';
 import { treeMat, ibisGeo, lam } from './models.js?v=76';
 import { today } from './season.js?v=76';
-import { X, Z, A, F, C, K, S0, WALL, SIDE, END, PO, cA, sA, hyp, xz, uv, lerp, setAnn, annY, court, crypt, floor, pathY, postY } from './square-ground.js?v=76';
+import { X, Z, A, F, C, K, S0, WALL, SIDE, END, PO, cA, sA, hyp, xz, uv, lerp, setAnn, annY, court, crypt, floor, pathY, postY, hallAt, surf } from './square-ground.js?v=76';
 import { buildAnzac, paintAnzac, AART } from './anzac.js?v=76';
 import { buildPost, paintPost, PART as POST } from './post-office.js?v=76';
 
@@ -85,7 +85,7 @@ export function makeSquares(city, scene, mkCanvas, stad) {
   const G = (u, v) => city.ground(...xz(u, v)) - F;
   // B: what you see from miles off. D: small parts, for up close. Q: the rooms underneath, only when you could see in
   const B = new Kit(A), D = new Kit(A), Q = new Kit(A), solids = [], over = [], keep = [], cards = [], trees = [], lawns = [], WAIT = [], glow = [], up = B.up;
-  const poly = p => p.flatMap(q => xz(...q)), rect = ([a, b, c, d]) => poly([[a, b], [c, b], [c, d], [a, d]]), solid = (p, top, base, o) => { const s = Object.assign(city.addSolid(p, F + top, base === undefined ? -99 : F + base), o); solids.push(s); return s; };
+  const poly = p => p.flatMap(q => xz(...q)), rect = ([a, b, c, d]) => poly([[a, b], [c, b], [c, d], [a, d]]), solid = (p, top, base, o) => { if (base === undefined && !o?.deep) { let x = 0, z = 0; for (let i = 0; i < p.length; i += 2) { x += p[i]; z += p[i + 1]; } const [u, v] = uv(x * 2 / p.length, z * 2 / p.length); if (v > 137 && hallAt(u, v)) base = surf(u, v) - .5; } const s = Object.assign(city.addSolid(p, F + top, base === undefined ? -99 : F + base), o); solids.push(s); return s; };   // what stands on the lawn isn't in the way of anybody under it
   const slab = (p, top, base, f) => solid(p, top, base, { aw: 1, hang: .3, ...(f ? { f: (x, z) => F + f(...uv(x, z)) } : {}) }), slope = (p, top, f) => solid(p, top, undefined, { f: (x, z) => F + f(...uv(x, z)) });
   const V1 = [0, 0, 1], V0 = [0, 0, -1], U1 = [1, 0, 0], U0 = [-1, 0, 0], DN = [0, -1, 0];
   // a wall along a line, from one height to another, facing the left of the way it runs when n is 1
