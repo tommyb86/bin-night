@@ -38,7 +38,7 @@ export function buildAnzac(q) { const { B, D, Q, poly, rect, solid, slab, slope,
 
   // ---------- the stairs: a flight round each side of the drum to one landing, then straight down ----------
   const A0 = 90 * D2, A1 = 21 * D2, RI = 5.5, RO = 8.2, NU = 18, ND = 19, V2 = 48.8, V3 = 54.8, HW = 2, AP = Math.asin(2.3 / 8.5), yA = a => { const t = (A0 - Math.min(A0, Math.abs(a))) / (A0 - A1); return H0 + (LAND - H0) * Math.min(1, t); }, TREAD = C(0x9b9a95), angOf = (u, v) => Math.atan2(u - MU, v - MV);
-  B.lathe(MU, MV, [[RI, 0], [RI, H0]], 40, ST, K.flood);
+  { const g = Math.asin(2.05 / RI); B.lathe(MU, MV, [[RI, 0], [RI, H0]], 38, ST, K.flood, 24, g, Math.PI * 2 - g); B.lathe(MU, MV, [[RI, 2.3], [RI, H0]], 6, ST, K.flood, 24, -g, g); }
   for (const s of [-1, 1]) { steps(B, t => { const a = s * (A0 + (A1 - A0) * t); return [on(RI, a), on(RO, a)]; }, NU, H0, LAND, TREAD); const pts = [...arc(S0, RO, s * A0, s * A1, 14), ...arc(S0, RI - .1, s * A1, s * A0, 14)];
     slope(poly(pts), H0, (u, v) => { const t = (A0 - Math.abs(angOf(u, v))) / (A0 - A1); return H0 + (LAND - H0) * Math.min(1, Math.max(1, Math.ceil(t * NU)) / NU); });
     // the parapets, and the low door in the side of the stairs that leads to the crypt
