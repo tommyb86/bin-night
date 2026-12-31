@@ -53,4 +53,5 @@ export const BREAKS = [
   { id: 'garbo-lost', what: 'hop off the garbage truck and the load is lost', by: ['hop off early'], swap: [['trees.js', "if (!drv && !truck.st) knock();", "if (!drv && !truck.st) { truck.st = 3; load.v = 0; }"]] },
   { id: 'garbo-one-side', what: 'the truck only clears its own side of the street', by: ['both sides of the whole street'], swap: [['trees.js', 'REACH = 16', 'REACH = 4']] },
   { id: 'garbo-traffic', what: 'cars do not pull over for the truck', by: ['both pull over'], swap: [['trees.js', "if (!truck.on || truck.st || truck.slow > 5) return 0;", "return 0;"]] },
+  { id: 'garbo-tip', what: 'the tip for driving sits under the buttons', by: ['The tip for driving'], swap: [['hud.js', 's.card ? cb + 32', 's.card ? h * .5 + 150']] },
 ];
