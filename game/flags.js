@@ -1,7 +1,7 @@
 // The flags: every suburb somebody holds has one, on a pole tall enough to clear the roofs around it.
 // The little map points at a flag, so a flag has to be there to see, over the houses and from a few streets away.
 import * as THREE from 'three';
-import { U, Mesher } from './city.js?v=77';
+import { U, Mesher } from './city.js?v=78';
 
 const INK = '#2b0a17', CREAM = '#fff4dc', C = h => new THREE.Color(h);
 export const FAR = 800, FIND = 700, W = 6.4, H = 4, LOW = 18, HIGH = 39, STEP = 3;   // how far off one shows, how far off it picks its spot, the cloth, and the pole, in metres

@@ -1,7 +1,7 @@
 // The General Post Office on Queen Street, which closes the view down Post Office Square: two sandstone wings with verandahs, a tower with an archway, and the lane behind it.
 // It is on Central Station's ruler, like the squares. The front stands along v = 253, and a bigger v is further from the square. Outlines come from the map, the rest from photos.
-import { K, C, hyp } from './square-ground.js?v=77';
-import { blob } from './models.js?v=77';
+import { K, C, hyp } from './square-ground.js?v=78';
+import { blob } from './models.js?v=78';
 
 export const GP = [-23.3, 252.3, 34, 337.6], TC = 2.4, GART = 786;
 export const GPART = { clock: [0, GART, 128, 128], gpo: [132, GART, 560, 40], lane: [132, GART + 44, 300, 40], box: [436, GART + 44, 120, 84], red: [560, GART + 44, 132, 66], tab: [700, GART, 128, 128] };

@@ -1,13 +1,13 @@
 // King George Square, out the front of City Hall: pale granite from Adelaide Street to Ann Street, built here in code. Outlines come from the map, the rest from photos.
 // It uses City Hall's ruler: u runs along the front towards Ann Street, v runs away from the doors, and 0,0 is behind the clock tower. The paving keeps the hill's own fall.
 import * as THREE from 'three';
-import { U, Mesher } from './city.js?v=77';
-import { Kit } from './landmarks-a.js?v=77';
-import { taper, blob, ibisGeo, lam } from './models.js?v=77';
-import { today, xmas } from './season.js?v=77';
-import { K } from './square-ground.js?v=77';
-import { squareMat, squareKit, cutGround, boxOf, addLeaves, signMesh, plantAll, waiters, flagMesh, horse } from './square-kit.js?v=77';
-import { AART, paintAnzac } from './anzac.js?v=77';
+import { U, Mesher } from './city.js?v=78';
+import { Kit } from './landmarks-a.js?v=78';
+import { taper, blob, ibisGeo, lam } from './models.js?v=78';
+import { today, xmas } from './season.js?v=78';
+import { K } from './square-ground.js?v=78';
+import { squareMat, squareKit, cutGround, boxOf, addLeaves, signMesh, plantAll, waiters, flagMesh, horse } from './square-kit.js?v=78';
+import { AART, paintAnzac } from './anzac.js?v=78';
 
 const X = -48.85, Z = -500.62, A = -2.3048, F = 17, cA = Math.cos(A), sA = Math.sin(A), xz = (u, v) => [X + u * cA - v * sA, Z + u * sA + v * cA], uv = (x, z) => [(x - X) * cA + (z - Z) * sA, (z - Z) * cA - (x - X) * sA], RULER = { X, Z, A, F, xz, uv }, C = h => new THREE.Color(h), hyp = Math.hypot;
 export const KG = [-50.9, 44.9, 46.1, 130.4], inKG = (u, v, e = 0) => u > KG[0] - e && u < KG[2] + e && v > KG[1] - e && v < KG[3] + e;

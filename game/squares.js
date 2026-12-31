@@ -1,15 +1,15 @@
 // Anzac Square and Post Office Square: the two city blocks between Central Station and the GPO, built here in code. Outlines come from the map and the square's own plan, the rest from photos.
 // The squares themselves are in anzac.js and post-office.js, and the levels in square-ground.js. Here are what comes off the map, the one material, and the people.
 import * as THREE from 'three';
-import { U, Mesher } from './city.js?v=77';
-import { Kit } from './landmarks-a.js?v=77';
-import { ibisGeo, lam } from './models.js?v=77';
-import { today } from './season.js?v=77';
-import { X, Z, A, F, C, K, S0, WALL, SIDE, END, PO, cA, sA, hyp, xz, uv, lerp, setAnn, annY, court, crypt, floor, pathY, postY, hallAt, surf } from './square-ground.js?v=77';
-import { squareMat, squareKit, half, cutGround, boxOf, addLeaves, signMesh, plantAll, waiters, flagMesh } from './square-kit.js?v=77';
-import { buildAnzac, paintAnzac, AART } from './anzac.js?v=77';
-import { buildPost, paintPost, PART as POST } from './post-office.js?v=77';
-import { buildGPO, paintGPO, GPART, GP } from './gpo.js?v=77';
+import { U, Mesher } from './city.js?v=78';
+import { Kit } from './landmarks-a.js?v=78';
+import { ibisGeo, lam } from './models.js?v=78';
+import { today } from './season.js?v=78';
+import { X, Z, A, F, C, K, S0, WALL, SIDE, END, PO, cA, sA, hyp, xz, uv, lerp, setAnn, annY, court, crypt, floor, pathY, postY, hallAt, surf } from './square-ground.js?v=78';
+import { squareMat, squareKit, half, cutGround, boxOf, addLeaves, signMesh, plantAll, waiters, flagMesh } from './square-kit.js?v=78';
+import { buildAnzac, paintAnzac, AART } from './anzac.js?v=78';
+import { buildPost, paintPost, PART as POST } from './post-office.js?v=78';
+import { buildGPO, paintGPO, GPART, GP } from './gpo.js?v=78';
 
 const RULER = { X, Z, A, F, xz, uv };
 // ---------- what the map had here ----------
