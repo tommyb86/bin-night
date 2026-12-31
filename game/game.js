@@ -1,35 +1,35 @@
 // Bin Night: you are a bin chicken, and all of inner Brisbane is yours to explore. Arcade runs are there when you want them.
 import * as THREE from 'three';
-import { buildCity, unpack, U, WATER, Mesher, NOISE } from './city.js?v=72';
-import { makeStadium } from './stadium.js?v=72';
-import { makeLandmarks } from './landmarks-a.js?v=72';
-import { makeLandmarksB, trimTile, trimFar } from './landmarks-b.js?v=72';
-import { makeQueenStreet, trimMall } from './queen-street.js?v=72';
-import { makeSlides } from './slides.js?v=72';
-import { makeRail } from './rail.js?v=72';
-import { guide } from './guide.js?v=72';
-import { makeOld, OLD, BEAK, WAIT, CHAT } from './old.js?v=72';
-import * as MD from './models.js?v=72';
-import { plain, shade, tuft } from './lean.js?v=72';
-import { carKinds, dogGeo, stillGeo, BED } from './cars.js?v=72';
-import { makeDrive } from './drive.js?v=72';
-import { makeHud } from './hud.js?v=72';
-import { PLACES, RUNS, REACHES } from './places.js?v=72';
-import { MORE, dearer, wasTo, OLDTOP, STATUE, statueAt, QUESTS, LOCALS, SKILLS, TALENTS, TRIALS, NESTS, FLOCK, JOBS, TAKEAWAY, feastCost, HATINFO, GANGS, startTurf, FMOVES, FRANKS, TIERS, GEAR, SETS, RARES, TALL, TAT, GRADES, LIDS, VOTES, MAXLV, levelOf, oldLevel, sumTo, needFor, titleOf, oddJob } from './rpg.js?v=72';
-import { KINDS, makeMate, headOf } from './mates.js?v=72';
-import { makeScrap } from './scrap.js?v=72';
-import { makeMall } from './mall.js?v=72';
-import { makeTricks } from './tricks.js?v=72';
-import { makeTrees, TREES as STYLES, COMES, NODE, FULL, GATE, bigKey } from './trees.js?v=72';
-import { BAYTURF, BAYNEXT, BAYCHIPS, BAYRING, gateway, makeBoats, makeMud } from './bay.js?v=72';
-import { makeLife } from './life.js?v=72';
-import { treeAt, avenue, farTree, petals, JAC, POIN } from './flora.js?v=72';
-import { makeBanks } from './banks.js?v=72';
-import { makeParks } from './parks.js?v=72';
-import { today, nye, riverfire } from './season.js?v=72';
-import { makeFlags, FAR as FLAGFAR, FIND as FLAGFIND } from './flags.js?v=72';
-import { makeSky, heavens, TOWER } from './sky.js?v=72';
-import { wild as calls, sfx, startAudio, musicTick, isMuted, setMuted, suspend, stormSound } from './audio.js?v=72';
+import { buildCity, unpack, U, WATER, Mesher, NOISE } from './city.js?v=73';
+import { makeStadium } from './stadium.js?v=73';
+import { makeLandmarks } from './landmarks-a.js?v=73';
+import { makeLandmarksB, trimTile, trimFar } from './landmarks-b.js?v=73';
+import { makeQueenStreet, trimMall } from './queen-street.js?v=73';
+import { makeSlides } from './slides.js?v=73';
+import { makeRail } from './rail.js?v=73';
+import { guide } from './guide.js?v=73';
+import { makeOld, OLD, BEAK, WAIT, CHAT } from './old.js?v=73';
+import * as MD from './models.js?v=73';
+import { plain, shade, tuft } from './lean.js?v=73';
+import { carKinds, dogGeo, stillGeo, BED } from './cars.js?v=73';
+import { makeDrive } from './drive.js?v=73';
+import { makeHud } from './hud.js?v=73';
+import { PLACES, RUNS, REACHES } from './places.js?v=73';
+import { MORE, dearer, wasTo, OLDTOP, STATUE, statueAt, QUESTS, LOCALS, SKILLS, TALENTS, TRIALS, NESTS, FLOCK, JOBS, TAKEAWAY, feastCost, HATINFO, GANGS, startTurf, FMOVES, FRANKS, TIERS, GEAR, SETS, RARES, TALL, TAT, GRADES, LIDS, VOTES, MAXLV, levelOf, oldLevel, sumTo, needFor, titleOf, oddJob } from './rpg.js?v=73';
+import { KINDS, makeMate, headOf } from './mates.js?v=73';
+import { makeScrap } from './scrap.js?v=73';
+import { makeMall } from './mall.js?v=73';
+import { makeTricks } from './tricks.js?v=73';
+import { makeTrees, TREES as STYLES, COMES, NODE, FULL, GATE, bigKey } from './trees.js?v=73';
+import { BAYTURF, BAYNEXT, BAYCHIPS, BAYRING, gateway, makeBoats, makeMud } from './bay.js?v=73';
+import { makeLife } from './life.js?v=73';
+import { treeAt, avenue, farTree, petals, JAC, POIN } from './flora.js?v=73';
+import { makeBanks } from './banks.js?v=73';
+import { makeParks } from './parks.js?v=73';
+import { today, nye, riverfire } from './season.js?v=73';
+import { makeFlags, FAR as FLAGFAR, FIND as FLAGFIND } from './flags.js?v=73';
+import { makeSky, heavens, TOWER } from './sky.js?v=73';
+import { wild as calls, sfx, startAudio, musicTick, isMuted, setMuted, suspend, stormSound } from './audio.js?v=73';
 
 const $ = id => document.getElementById(id), rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, wrapA = a => Math.atan2(Math.sin(a), Math.cos(a)), damp = (k, dt) => 1 - Math.exp(-k * dt);
@@ -37,7 +37,7 @@ const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('binnight.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('binnight.' + k, JSON.stringify(v)); } catch {} } };
 
 // ---------- the renderer ----------
-const VER = 72; // shown on the pause screen, and compared with the page on the server
+const VER = 73; // shown on the pause screen, and compared with the page on the server
 const canvas = $('gl'), hudCv = $('hud');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', ...(globalThis.__glopt || {}) }); }
@@ -73,7 +73,7 @@ function light(p) { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0])
 const GL = [0x232c33, 0x3c4a49, 0x66756a, 0xc4d2d6].map(c => new THREE.Color(c)); function gloom(k) { scene.fog.near = lerp(700, 120, k); scene.fog.far = lerp(11000, 3800, k); if (k < .002) return; const n = 1 - U.n.value * .6, f = U.flash.value, t = new THREE.Color(), mix = (c, i) => c.lerp(t.copy(GL[i]).multiplyScalar(n), k * .86); mix(skyU.top.value, 0); mix(skyU.mid.value, 1); mix(skyU.low.value, 2); mix(scene.fog.color, 2); U.haze.value.copy(scene.fog.color); mix(U.sky.value, 1); sun.color.lerp(GL[3], k * .8); sun.intensity *= 1 - k * .8; hemi.color.lerp(GL[3], k * .7); hemi.intensity = hemi.intensity * (1 - k * .3) + f * 2.6; U.n.value = Math.max(U.n.value, k * .42); }
 
 // ---------- load the city ----------
-const say = s => { $('load').textContent = s; }, getJSON = async u => { const r = await fetch(u + '?v=72'); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+const say = s => { $('load').textContent = s; }, getJSON = async u => { const r = await fetch(u + '?v=73'); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 // what's in the bins at this time of year
 const TAG = (q => nye(q) ? 'Big night for bottles.' : q.m === 12 && q.d > 24 || q.m === 1 && q.d < 7 ? 'Prawn heads. In this heat.' : q.m === 1 && q.d > 24 && q.d < 28 ? 'Somebody dropped a lamington.' : q.m === 8 ? 'Show week. Half a dagwood dog.' : riverfire(q) ? 'Everyone\'s looking up. Go now.' : q.m === 10 || q.m === 11 ? 'Storm\'s coming. Tie your lid down.' : q.m === 6 || q.m === 7 ? 'Cold night. Warm bins.' : 'Put your bins out. We\'re hungry.')(today());
 const LOADS = ['Waking the ibis', 'Looking for a park in West End', 'Waiting for the next CityCat', 'Merging on to the Gateway', 'Walking up a hill in Paddington', 'Checking which bin it is this week', 'Moving the bin back off the road'];
@@ -409,7 +409,7 @@ function explore() { const hello = () => { if (S.truck) { const [v, p] = S.truck
 const boats = makeBoats(scene, MD.lam()), mud = makeMud({ scene, P, G, S, city, puff, drop, popAt, sfx, hint: (t, l) => hint(t, l) }), BAY = { p: null, at: 0 }; function loadBay() { if (BAY.p || G.wt < BAY.at) return BAY.p; return BAY.p = getJSON('bay.json').then(o => city.join(unpack(o), gateway).then(async () => { const rest = () => new Promise(r => setTimeout(r, 30)); hud.addPiece(o); await rest(); addLocks(o, true); await rest(); boats.lay(o.boats, city); await rest(); bakeTurf(); hud.fog(seen); if (G.mode === 'go' && P.x > city.box[2]) P.y = city.surface(P.x, P.z) + G.go.h; settle(); })).catch(() => { BAY.p = null; BAY.at = (G.wt || 0) + 6; if (G.mode === 'go' && P.x > city.box[2]) { warp(START.x, START.z, 0, 0, 'South Bank'); toast('The bay didn\'t load', 'Check your connection, then fly east to try again', 5); } }); }
 let baySt = null; const bayStreets = () => baySt ??= getJSON('bay-streets.json').then(l => hud.setStreets(l), () => { baySt = null; });
 const more40 = () => lv().lv >= OLDTOP;   // what's past 40 stays a surprise until you're there
-const respawn = () => { G.way = null; if (P.carry) letGo(); const [x, z] = old.out(13, 7.5), [u, v] = old.out(1, 0); warp(x, z, Math.atan2(u - x, v - z), 0, BEAK.name, () => toast('You respawned', pick(['In the centre of Brisbane, like everyone does', 'Out the front of Beak\'s. Where else?', 'Nobody remembers the walk here. It\'s fine']), 3.4)); };
+const respawn = () => { G.way = null; if (P.carry) letGo(); const [x, z] = old.out(...BEAK.back), [u, v] = old.out(-4.8, .5); warp(x, z, Math.atan2(u - x, v - z), 0, BEAK.name, () => toast('You respawned', pick(['In the centre of Brisbane, like everyone does', 'Out the front of Beak\'s. Where else?', 'Nobody remembers the walk here. It\'s fine']), 3.4)); };
 const guideNow = () => guide({ touch, pecks: [3, 2, 1, 1][sk('beak')], combo: sk('gut') > 2 ? 16 : 8, tal: [TALENTS[0].lv, TALENTS.at(-1).lv], trees: STYLES.map(t => t.name), full: FULL, gate: GATE[5], tricks: OLDTOP + 1, trials: TRIALS.map(t => t.at), max: MAXLV, voters: QUESTS.filter(q => q.id !== 'first' && q.id !== 'mayor').length, votes: VOTES, away: CNFAR, up: CNUP, cn: CNLV, claim: CLAIM, guards: MAXD, raid: RAIDT / 60, flee: FLEE, rare: Math.min(...RARES.map(r => r.lv)), rares: ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][RARES.length] || RARES.length, rareMin: RBT / 60, lock: LKLV, slips: SLIPS, relock: RELOCK / 36e5, tall: WBLV, stay: STAY / 6e4, dun: DLV, warm: TALENTS.find(t => t.k === 'warm').lv, places: PLACES.length, chips: CHIPS.length, junk: JUNK.length, old: OLD.length, runs: RUNS.length, feast: feastCost(S.fe.length) });
 const travel = p => { G.way = null; if (P.carry) letGo(); warp(p.x + Math.sin(.6) * -Math.min(90, p.r + 25), p.z + Math.cos(.6) * -Math.min(90, p.r + 25), .6, 26, p.name); };
 // ---------- arcade runs ----------

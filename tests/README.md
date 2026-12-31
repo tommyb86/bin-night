@@ -12,7 +12,7 @@ Once: `npm ci` in this folder (node 22.15 or later).
 | `node run.mjs full` | for a release, about four minutes |
 | `node run.mjs "the map"` | only checks with those words in their name |
 | `node run.mjs --list` | what there is |
-| `node prove.mjs` | breaks the game on purpose, 44 ways, and makes sure the checks notice |
+| `node prove.mjs` | breaks the game on purpose, 46 ways, and makes sure the checks notice |
 
 It finds the game by itself when this folder is in the repo. Otherwise add `--game path/to/game`, or `--repo path/to/repo --ref main` for any branch or commit. Nothing here is published: the site only gets the `game` folder. It ends with 0 when all is well, 1 when something broke and 2 when it could not run, so a script or CI can read it.
 
