@@ -48,4 +48,7 @@ export const BREAKS = [
   { id: 'tin-hat', what: 'the camera ends up inside a shop awning', by: ['from inside the tin'], swap: [['game.js', 'city.awnLow(cx, cz, P.y) + .45', '1e9']] },
   { id: 'beaks-corner', what: 'Hungry Beak\'s goes back to the wrong corner', by: ['on the Uptown corner'], swap: [['old.js', 'x: 119.8, z: -408.1', 'x: 144.2, z: -429.4']] },
   { id: 'beaks-awning', what: 'the map hangs its own awnings through Hungry Beak\'s', by: ['land on its awning'], swap: [['city.js', '|| city.bare?.(mx, mz)', '']] },
+  { id: 'garbo-lost', what: 'hop off the garbage truck and the load is lost', by: ['hop off early'], swap: [['trees.js', "if (!drv && !truck.st) knock();", "if (!drv && !truck.st) { truck.st = 3; load.v = 0; }"]] },
+  { id: 'garbo-one-side', what: 'the truck only clears its own side of the street', by: ['both sides of the whole street'], swap: [['trees.js', 'REACH = 16', 'REACH = 4']] },
+  { id: 'garbo-traffic', what: 'cars do not pull over for the truck', by: ['both pull over'], swap: [['trees.js', "if (!truck.on || truck.st || truck.slow > 5) return 0;", "return 0;"]] },
 ];
