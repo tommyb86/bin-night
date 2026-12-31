@@ -1,9 +1,9 @@
 // Anzac Square: the Shrine of Remembrance over its crypt, the stairs that wrap round it, three paths between the lawns, and the government offices and raised walkways on both sides.
 // Where things stand is from the square's own plan and the map. Sizes too small for either are from photos. The statues are only sketches of the real ones.
 import * as THREE from 'three';
-import { K, C, S0, H0, FC, WALL, CRYPT, SIDE, END, LAND, PT, annY, floor, hyp, lerp } from './square-ground.js?v=76';
-import { taper, blob } from './models.js?v=76';
-import { horse } from './square-kit.js?v=76';
+import { K, C, S0, H0, FC, WALL, CRYPT, SIDE, END, LAND, PT, annY, floor, hyp, lerp } from './square-ground.js?v=77';
+import { taper, blob } from './models.js?v=77';
+import { horse } from './square-kit.js?v=77';
 
 const ST = C(0xe0c599), S2 = C(0xebd8b4), S3 = C(0xcdb287), BRZ = C(0x43372a), GRAN = C(0x24262b), PAVE = C(0xb7b2a8), PALE = C(0xc9c5bb), IRON = C(0x16181a), GREEN = C(0x4f7a35), OFF = C(0xe9d8a6), OFFE = C(0xe4cdb0), [MU, MV] = S0, D2 = Math.PI / 180;
 // the picture sheet: words cut into the stone, the women's memorial, the flags

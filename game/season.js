@@ -1,7 +1,7 @@
 // What time of year it is, by the real calendar in Brisbane: the lights on the houses at Christmas, the fireworks on New Year's Eve and Riverfire, and what people have on their minds.
 // And backyard cricket, which is always in season.
 import * as THREE from 'three';
-import { Mesher, U } from './city.js?v=76';
+import { Mesher, U } from './city.js?v=77';
 const C = h => new THREE.Color(h), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)], turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 export const clock = { now: () => Date.now() };                                    // tests set this
 export const today = () => { const d = new Date(clock.now() + 36e6); return { m: d.getUTCMonth() + 1, d: d.getUTCDate(), w: d.getUTCDay(), h: d.getUTCHours() + d.getUTCMinutes() / 60 }; };   // Queensland has no daylight saving, and the curtains are fine

@@ -1,10 +1,10 @@
 // What every built square shares: one material, the ways to lay stone and cut the ground, and people cast in bronze.
 // A square brings its own ruler: X, Z, A and F say where 0,0 is, which way u runs, and how high its floor is. xz and uv go to the map and back.
 import * as THREE from 'three';
-import { U, NOISE } from './city.js?v=76';
-import { Kit } from './landmarks-a.js?v=76';
-import { K } from './square-ground.js?v=76';
-import { treeMat } from './models.js?v=76';
+import { U, NOISE } from './city.js?v=77';
+import { Kit } from './landmarks-a.js?v=77';
+import { K } from './square-ground.js?v=77';
+import { treeMat } from './models.js?v=77';
 const C = h => new THREE.Color(h), hyp = Math.hypot;
 
 // ---------- one material for the lot ----------
