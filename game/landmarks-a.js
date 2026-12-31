@@ -132,7 +132,7 @@ export function makeLandmarks(city, scene, mkCanvas, stad) {
     // banners on the corner blocks
     h.card('bin', [-35.6, 11.2, 39.66], 2.7, 8.6, 0, 1); h.card('lid', [35.6, 11.2, 39.66], 2.7, 8.6, 0, 1);
     // two bronze lions out in the square. Somebody has been at the traffic cones again
-    const M = new Mesher(), br = C(0x5a4128), bd = C(0x3b2a1a), org = C(0xff6a1a), wht = C(0xf4f0e6); h.lions = [-1, 1].map(e => { const u = e * 13, v = 56, [x, z] = h.xz(u, v), y = Math.max(...[[-1, -2.2], [1, -2.2], [1, 2.4], [-1, 2.4]].map(([a, b]) => city.ground(...h.xz(u + a, v + b)))) - h.F, T = y + 1.1; h.block([u - 1.1, v - 2.3, u + 1.1, v + 2.6], y - 1.2, T, C(0x4b4e54), 0, C(0x4b4e54)); const E = (a, b, c, ...r) => ell(M, u + a, T + b, v + c, ...r);
+    const M = new Mesher(), br = C(0x5a4128), bd = C(0x3b2a1a), org = C(0xff6a1a), wht = C(0xf4f0e6); h.lions = [-1, 1].map(e => { const u = e * 7.5, v = 54, [x, z] = h.xz(u, v), y = Math.max(...[[-1, -2.2], [1, -2.2], [1, 2.4], [-1, 2.4]].map(([a, b]) => city.ground(...h.xz(u + a, v + b)))) - h.F, T = y + 1.1; h.block([u - 1.1, v - 2.3, u + 1.1, v + 2.6], y - 1.2, T, C(0x4b4e54), 0, C(0x4b4e54)); const E = (a, b, c, ...r) => ell(M, u + a, T + b, v + c, ...r);
       E(0, .62, -.55, .52, .55, 1.45, br, 10, 7); E(0, .5, -1.55, .72, .5, .62, br, 9, 6); E(0, 1.12, .82, .66, .78, .62, bd, 10, 8); E(0, 1.42, 1.18, .4, .42, .42, br, 9, 7); E(0, 1.28, 1.52, .24, .2, .22, br, 8, 6); E(0, 1.36, 1.72, .1, .07, .06, bd, 6, 4); for (const s of [-1, 1]) { E(s * .3, 1.78, 1.0, .12, .13, .08, bd, 6, 5); E(s * .38, .17, 1.6, .17, .17, .85, br, 7, 5); E(s * .66, .2, -1.1, .17, .2, .6, br, 7, 5); } M.beam([u + .3, T + .2, v - 2], [u + 1, T + .16, v - 1.5], .16, br, 5); if (e > 0) { const c = new THREE.ConeGeometry(.26, .8, 10); c.translate(u, T + 2.18, v + 1.05); M.geo(c, org); M.box(u, T + 1.76, v + 1.05, .62, .06, .62, org); const w = new THREE.CylinderGeometry(.12, .185, .2, 10, 1, true); w.translate(u, T + 2.2, v + 1.05); M.geo(w, wht); }
       h.solid(h.rect([u - .55, v - 2, u + .55, v + 1.5]), T + 1.1); city.addPlat({ x: h.xz(u, v + .9)[0], z: h.xz(u, v + .9)[1], r: .8, y: h.F + T + (e > 0 ? 2.55 : 1.86) }); return [x, z]; }); h.D.add(M); }
 
@@ -170,6 +170,6 @@ export function makeLandmarks(city, scene, mkCanvas, stad) {
   // the old boxes on the map go. Hot air still rises off City Hall, from the top of its dome
   const gone0 = city.gone; city.gone = (k, b) => gone0?.(k, b) || (k === '1_1' && b.k === 5 ? g.F + 29 : b.n === 'Brisbane City Hall' ? h.F + 31 : b.n === 'Customs House' ? q.F + 21 : 0);
   const { has: h0, ceil: c0, tick: t0 } = stad; stad.has = (x, z, e) => h0(x, z, e) || has(x, z, e); stad.ceil = (x, z, y) => Math.min(c0(x, z, y), ceil(x, z, y)); stad.tick = (x, y, z) => { t0(x, y, z); stone.emissiveIntensity = U.n.value * .8; for (const S of all) { const d = Math.hypot(x - S.X, z - S.Z); S.g.visible = d < S.far; S.fine.visible = d < S.near; } };
-  for (const e of [-1, 1]) { for (const u of [17, 22.5, 28]) stad.palms.push(h.xz(e * u, 42)); stad.palms.push(q.xz(e * 7.4 - .2, 12.6)); }
+  for (const e of [-1, 1]) { stad.palms.push(q.xz(e * 7.4 - .2, 12.6)); }
   return { gabba: g, hall: h, customs: q, back, has, ceil, all, tris: all.reduce((a, S) => a + S.tris, 0) };
 }

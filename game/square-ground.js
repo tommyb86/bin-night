@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 export const X = 218.82, Z = -823.38, A = -.70008, F = 24.6, C = h => new THREE.Color(h), hyp = Math.hypot, cA = Math.cos(A), sA = Math.sin(A), xz = (u, v) => [X + u * cA - v * sA, Z + u * sA + v * cA], uv = (x, z) => [(x - X) * cA + (z - Z) * sA, (z - Z) * cA - (x - X) * sA];
-export const K = { plain: 0, stone: 1, slabs: 2, column: 3, check: 4, office: 5, shade: 6, ribs: 7, grid: 8, bars: 9, lamp: 10, water: 11, steps: 12, names: 13, agg: 14, shop: 15, tile: 16, ceil: 17, leaf: 18, bronze: 19, star: 20, drum: 21, inside: 22, lit: 23, border: 24, louvre: 25, conc: 26, flood: 27, sky: 28, mulch: 29 };
+export const K = { plain: 0, stone: 1, slabs: 2, column: 3, check: 4, office: 5, shade: 6, ribs: 7, grid: 8, bars: 9, lamp: 10, water: 11, steps: 12, names: 13, agg: 14, shop: 15, tile: 16, ceil: 17, leaf: 18, bronze: 19, star: 20, drum: 21, inside: 22, lit: 23, border: 24, louvre: 25, conc: 26, flood: 27, sky: 28, mulch: 29, paving: 30, glow: 31, trays: 32, needles: 33 };
 
 // ---------- the ground ----------
 // The shrine's middle, how high Ann Street is over the square, and the round room under it
