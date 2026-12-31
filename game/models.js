@@ -80,9 +80,9 @@ export function bake(g) { g.updateMatrixWorld(true); const M = new Mesher(), v =
 // ---------- people, walked and waved in the shader ----------
 export function makeCrowd(max) {
   const build = lo => { const M = new Mesher(), part = [], role = []; const mark = (p, r) => { while (part.length < M.p.length / 3) { part.push(p); role.push(r); } }, W = C(0xffffff);
-  // roles: 0 as drawn, 1 shirt, 2 skin, 3 pants, 4 hair. parts: 0 body, 1/2 legs, 3/4 arms
+  // roles: 0 as drawn, 1 shirt, 2 skin, 3 pants, 4 hair. parts: 0 body, 1/2 thighs, 3/4 arms, 5/6 shins and shoes
   const cap = (x, y, z, r, h) => { const g = new THREE.CapsuleGeometry(r, h, lo ? 1 : 3, lo ? 5 : 8); g.translate(x, y, z); M.geo(g, W); };
-  for (const s of [1, -1]) { cap(s * .1, .47, 0, .078, .62); mark(s > 0 ? 1 : 2, 3); M.box(s * .1, 0, .04, .12, .09, .27, C(0x3b3440)); mark(s > 0 ? 1 : 2, 0); }
+  for (const s of [1, -1]) { const leg = (y, h, p) => { const g = lo ? new THREE.CylinderGeometry(.078, .078, h + .13, 4, 1, true) : new THREE.CapsuleGeometry(.078, h, 1, 7); g.translate(s * .1, y, 0); M.geo(g, W); mark(p, 3); }; leg(.64, .28, s > 0 ? 1 : 2); leg(.3, .28, s > 0 ? 5 : 6); M.box(s * .1, 0, .04, .12, .09, .27, C(0x3b3440)); mark(s > 0 ? 5 : 6, 0); }
   { const g = new THREE.CapsuleGeometry(.185, .36, lo ? 1 : 4, lo ? 7 : 10); g.scale(1.05, 1, .72); g.translate(0, 1.17, 0); M.geo(g, W); mark(0, 1); }
   cap(0, 1.52, 0, .055, .06); mark(0, 2); ell(M, 0, 1.69, .01, .125, .15, .135, W, lo ? 7 : 12, lo ? 5 : 9); mark(0, 2); ell(M, 0, 1.745, -.025, .142, .128, .142, W, lo ? 7 : 12, lo ? 4 : 7); mark(0, 4);
   for (const s of [1, -1]) { if (!lo) ell(M, s * .048, 1.7, .137, .018, .022, .01, C(0x1d1820), 6, 5); mark(0, 0); cap(s * .245, 1.29, 0, .052, .14); mark(s > 0 ? 3 : 4, 1); cap(s * .25, 1.05, .01, .043, .3); mark(s > 0 ? 3 : 4, 2); }
@@ -91,8 +91,9 @@ export function makeCrowd(max) {
   const set = () => ({ iA: inst(4), iS: inst(3), iK: inst(3), iPn: inst(3), iH: inst(3) }), A = set();
   const patch = s => { s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float aP,aR;attribute vec4 iA;attribute vec3 iS,iK,iPn,iH;
       void bend(inout vec3 p,inout vec3 n){float a=0.;vec3 o=vec3(0.);
-        if(aP>.5&&aP<2.5){float s=aP<1.5?1.:-1.;a=sin(iA.x)*s*iA.y*.75-iA.w*1.45;o=vec3(0.,.86,0.);}
-        else if(aP>2.5){float s=aP<3.5?1.:-1.;a=-sin(iA.x)*s*iA.y*.6*(s>0.?1.-min(iA.z,1.):1.)-(s>0.?iA.z:max(0.,iA.z-1.))*1.35;o=vec3(0.,1.36,0.);}
+        if(aP>4.5){/* knees bend when somebody sits */float k=min(iA.w,1.)*1.45,c=cos(k),d=sin(k);vec3 q=p-vec3(0.,.47,0.);p=vec3(q.x,q.y*c-q.z*d+.47,q.y*d+q.z*c);n=vec3(n.x,n.y*c-n.z*d,n.y*d+n.z*c);}
+        if(aP>.5&&aP<2.5||aP>4.5){float s=aP<1.5||aP>4.5&&aP<5.5?1.:-1.;a=sin(iA.x)*s*iA.y*.75-iA.w*1.45;o=vec3(0.,.86,0.);}
+        else if(aP>2.5&&aP<4.5){float s=aP<3.5?1.:-1.;a=-sin(iA.x)*s*iA.y*.6*(s>0.?1.-min(iA.z,1.):1.)-(s>0.?iA.z:max(0.,iA.z-1.))*1.35;o=vec3(0.,1.36,0.);}
         float c=cos(a),d=sin(a);vec3 q=p-o;p=vec3(q.x,q.y*c-q.z*d,q.y*d+q.z*c)+o;n=vec3(n.x,n.y*c-n.z*d,n.y*d+n.z*c);}`)
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(normal);vec3 pq=position;bend(pq,objectNormal);').replace('#include <begin_vertex>', 'vec3 transformed=position;{vec3 nn=vec3(0.,1.,0.);bend(transformed,nn);transformed.y+=abs(cos(iA.x))*.035*iA.y-iA.w*.42;}')
       .replace('#include <color_vertex>', 'vColor=aR<.5?color:aR<1.5?iS:aR<2.5?iK:aR<3.5?iPn:iH;'); };
