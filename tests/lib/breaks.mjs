@@ -50,4 +50,6 @@ export const BREAKS = [
   { id: 'beaks-awning', what: 'the map hangs its own awnings through Hungry Beak\'s', by: ['land on its awning'], swap: [['city.js', '|| city.bare?.(mx, mz)', '']] },
   { id: 'central-blocks', what: 'the map puts its plain blocks back over Central Station', by: ['the plain blocks are gone'], swap: [['game.js', 'trimCentral(k, ', '((a, b) => b)(k, ']] },
   { id: 'central-shut', what: 'the way from Ann Street to the trains is walled up', by: ['you can walk in under the clock'], swap: [['central.js', 'solid(rect([-W, SOUTH, W, BK]), LIDT, 5.4)', 'solid(rect([-W, SOUTH, W, BK]), LIDT)']] },
+  { id: 'roof-leaks', what: 'rain and hail fall straight through roofs', by: ['no rain, hail or leaves'], swap: [['city.js', 'at(x, z, b => { t = Math.max(t, topAt(b, x, z)); }); return t; };', 'return t; };']] },
+  { id: 'gates-shut', what: 'the ticket gates at Central Station are shut', by: ['you can walk from'], swap: [['concourse.js', 'if (i < n) for (const e of [.16, 1.29])', 'if (i < n) put(rect([a, v - .2, a + 1.45, v + .2]), CE); if (i < n) for (const e of [.16, 1.29])']] },
 ];

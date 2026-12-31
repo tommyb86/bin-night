@@ -294,6 +294,8 @@ export function buildCity(ov, scene, getTile) {
 
   // ---------- questions ----------
   city.deckY = (x, z) => { let s = -1e9; for (const d of dcells.get(cellOf(x, z)) || []) { const dx = d.bx - d.ax, dz = d.bz - d.az, L = dx * dx + dz * dz || 1, f = Math.max(0, Math.min(1, ((x - d.ax) * dx + (z - d.az) * dz) / L)); if (Math.hypot(x - d.ax - dx * f, z - d.az - dz * f) < d.w) s = Math.max(s, d.ay + (d.by - d.ay) * f + .14); } return s; };
+  // the top of whatever is highest over x,z and could keep the rain off: a roof, an awning, a bridge
+  city.cover = (x, z) => { let t = city.deckY(x, z); at(x, z, b => { t = Math.max(t, topAt(b, x, z)); }); return t; };
   city.surface = (x, z) => city.isWater(x, z) ? WATER : Math.max(level(x, z), cliffH(x, z), solid(x, z));
   // the highest thing to stand on at x,z that is not above y
   city.support = (x, z, y) => { let s = city.isWater(x, z) ? WATER : level(x, z); const c = cliffH(x, z); if (c > s && c <= y + 1.2) s = c; at(x, z, b => { if (b.hang && b.base > y) return; const t = topAt(b, x, z); if (t > s && t <= y + .8) s = t; else if (!b.f && b.top > s && b.top <= y + .8) s = b.top; });

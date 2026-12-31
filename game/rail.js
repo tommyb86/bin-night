@@ -81,7 +81,7 @@ export function makeRail(D, city, scene, U, NOISE, o = {}) {
       vec3 wood=mix(vec3(.50,.48,.45),vec3(.20,.145,.11),step(.5,vT.z))*(.82+.3*id);
       c=mix(c,mix(wood,mix(c,wood,.42),smoothstep(35.,120.,dist)),t*mid);c*=1.-.28*(1.-smoothstep(.0,.42,x))*mid;
       float w=max(.045,dist*.0011),r=1.-smoothstep(w*.7,w*1.3,abs(x-.55));c=mix(c,vec3(.52,.50,.49),r*min(1.,.06/w+.25)*(1.-smoothstep(220.,620.,dist)));
-      if(uH>0.)c=mix(c,vec3(1.,1.2,1.5),uH*.4);
+      if(uH>0.){vec2 o=mat2(.7648,.6443,-.6443,.7648)*(p-vec2(218.8,-823.4));c=mix(c,vec3(1.,1.2,1.5),uH*.4*step(0.,max(abs(o.x-16.4)-61.4,abs(o.y+43.)-28.))/*none under Central Station*/);}
       diffuseColor.rgb=c;}`); };
   const steel = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), stuff = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), wireM = new THREE.LineBasicMaterial({ color: 0x3a3a42, transparent: true, opacity: .55 });
   // one board with every station's name on it, cut up between the signs
