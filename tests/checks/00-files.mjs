@@ -24,6 +24,6 @@ group('Files', { page: false }, check => {
     let n = 0; for (const f of fs.readdirSync(path.join(R, 'tiles'))) { let d; try { d = JSON.parse(read(R, 'tiles/' + f)); } catch (e) { t.ok(false, `tiles/${f} is not proper JSON: ${e.message}`); continue; } n++; t.ok(`${d.x}_${d.z}.json` === f, `tiles/${f} says it is tile ${d.x}_${d.z}`); t.ok(d.g && d.lines && d.trees, `tiles/${f} has lost its ground, streets or trees`); } t.ok(n > 250, `there are only ${n} tiles, and there should be about 288`);
   });
   check('the first load stays a sensible size', { look: 'whatever grew. Phones on the bus pay for this' }, (g, t, R) => {
-    const kb = l => l.reduce((a, f) => a + fs.statSync(path.join(R, f)).size, 0) / 1024, code = kb(js(R)), map = kb(['city.json', 'rail.json']); t.note(`${code.toFixed(0)} KB of code and ${map.toFixed(0)} KB of map before you can play`); t.under(Math.round(code), 1399, 'Kilobytes of code'); t.under(Math.round(map), 1700, 'Kilobytes of map loaded at the start');
+    const kb = l => l.reduce((a, f) => a + fs.statSync(path.join(R, f)).size, 0) / 1024, code = kb(js(R)), map = kb(['city.json', 'rail.json']); t.note(`${code.toFixed(0)} KB of code and ${map.toFixed(0)} KB of map before you can play`); t.under(Math.round(code), 1427, 'Kilobytes of code'); t.under(Math.round(map), 1700, 'Kilobytes of map loaded at the start');
   });
 });

@@ -14,9 +14,9 @@ export const guide = v => [
     ['#crumb', 'Every crumb raises your level and goes in your pantry, so spending never sets you back.']] },
   { k: 'level', name: 'Levels and styles', ic: 'boss', L: [
     ['boss', 'Every level brings a new move or a better one, and a point to spend. Tap your level at the top to see them.'],
-    ['#plus', `Points go in three trees: ${v.trees[0]}, ${v.trees[1]} and ${v.trees[2]}. Put ${v.full} in a move and it does something new.`],
-    ['#plus', `Put ${v.gate} points in one tree and the big one at the bottom opens, with a button of its own.`],
-    ['#respawn', 'Swap to another bird at your nest whenever you like. Each one remembers its points.'],
+    ['#plus', `Points go in three trees: ${v.trees[0]} never lands, ${v.trees[1]} never stops, ${v.trees[2]} gets fed.`],
+    ['#plus', `Put ${v.full} in a move and it does something new. ${v.gate} in one tree opens the big one below.`],
+    ['#respawn', 'Swap birds at your nest whenever you like. Each remembers its points.'],
     ['#peck', `From level ${v.tricks} the Peck button learns new tricks. It always says what it's about to do.`, null, v.tricks],
     ['aim', `There's a trial to pass at levels ${list(v.trials)}. Level ${v.max} is the top, and losing crumbs never costs you a level.`]] },
   { k: 'jobs', name: 'Locals and votes', ic: 'talk', L: [

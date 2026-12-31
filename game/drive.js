@@ -81,7 +81,7 @@ export function makeDrive({ cars, lines, along, height, others = () => [], seen 
   const extra = [], still = o => { const T = o.T?.free ? o.T : o.T = { free: 1, x: [], z: [], y: [] }, n = o.n + max(0, o.u || 0) * .8, m = ceil((n + o.n) / 1.6); T.x.length = T.z.length = T.y.length = 0; for (let i = 0; i <= m; i++) { const f = -o.n + (n + o.n) * i / m; T.x.push(o.x + sin(o.a) * f); T.z.push(o.z + cos(o.a) * f); T.y.push(o.y || 0); } o.k0 = 0; o.k1 = m; };
 
   // ---------- for the game ----------
-  const D = { corners, ring };
+  const D = { corners, ring, lane, mid: c => !!c.T?.f?.[clamp(round(c.q / STEP), 0, c.T.f.length - 1)] }; // mid: is it half way through a corner?
   // The map forgets to say that some roundabouts only go one way, round to the left. Look for them among the short bends
   D.rounds = L => { let n = 0; for (const l of L) { if (l.o || l.L > 160 || l.p.length < 6) continue; if (l.bent === undefined) { const p = l.p, e = p.length; l.bent = l.a === l.z || abs(wrapA(atan2(p[2] - p[0], p[3] - p[1]) - atan2(p[e - 2] - p[e - 4], p[e - 1] - p[e - 3]))) > .4; } if (!l.bent) continue; const S = circle(l, 1); if (S) for (const q of S) { if (!q.o) q.o = q.was2 = 1; n++; } } if (n) D.reset(L); };
   // the streets changed: work the corners out again as they're needed

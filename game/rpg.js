@@ -27,33 +27,33 @@ export const TITLES = [[1, 'Fledgling'], [3, 'Tip turkey, apprentice'], [5, 'Cer
 export const titleOf = (lv, mayor) => mayor && lv < 20 ? 'Lord Mayor of Bins' : [...TITLES].reverse().find(t => lv >= t[0])[1];
 
 export const SKILLS = [
-  { k: 'wing', name: 'Strong wings', d: ['Fly 12% faster', 'Fly 24% faster', 'Fly 36% faster'] },
-  { k: 'beak', name: 'Hard beak', d: ['Bins tip in 2 pecks', 'Bins tip in 1 peck', '1 peck, and more falls out'] },
+  { k: 'wing', name: 'Strong wings', d: ['Fly 12% faster, and climb 8% faster', 'Fly 24% faster, and climb 16% faster', 'Fly 36% faster, and climb 24% faster'] },
+  { k: 'beak', name: 'Hard beak', d: ['Bins tip in 2 pecks. You hit harder in fights', 'Bins tip in 1 peck. You hit harder again in fights', '1 peck, and 2 more things fall out'] },
   { k: 'lungs', name: 'Big lungs', d: ['Honk reaches 12 metres', 'Honk reaches 16 metres', 'Honk reaches 22 metres'] },
-  { k: 'gut', name: 'Iron gut', d: ['Combos last a third longer', 'Combos last twice as long', 'Combos go up to ×16'] },
-  { k: 'eyes', name: 'Sharp eyes', d: ['Power-ups last longer', 'See chips from further away', 'Both of those, a lot more'] },
+  { k: 'gut', name: 'Iron gut', d: ['Combos last 8 seconds, not 6', 'Combos last 12 seconds', 'Combos go up to ×16, not ×12'] },
+  { k: 'eyes', name: 'Sharp eyes', d: ['Power-ups last 30% longer', 'And turn up again after 50 seconds, not 75', 'They last 70% longer, and are back in 35 seconds'] },
   { k: 'feet', lv: 42, name: 'Quick feet', d: ['Run 20% faster', 'Run 40% faster', 'Run 60% faster'] },
-  { k: 'hand', lv: 52, name: 'Old hand', d: ['Your Use button is ready a fifth sooner', 'Ready a third sooner', 'Ready in half the time'] },
+  { k: 'hand', lv: 52, name: 'Old hand', d: ['Back gear with a Use button is ready 20% sooner', 'Ready 34% sooner', 'Ready in half the time'] },
 ];
 // Talents change what you can do, not how much. Two steps each, and they open one by one as you climb.
 export const TALENTS = [
-  { k: 'straw', lv: 6, name: 'Long straw', d: ['Scraps close by slide over to you', 'Reaches twice as far, and works flying low'] },
-  { k: 'warm', lv: 8, name: 'Hot air', d: ['Fly into an orange column to shoot up 100 metres', 'It lifts you higher, then hurls you forward'] },
+  { k: 'straw', lv: 6, name: 'Long straw', d: ['Scraps within 5 metres slide over to you', 'Reaches 10 metres, and works flying low'] },
+  { k: 'warm', lv: 8, name: 'Hot air', d: ['Fly into an orange column to shoot up 100 metres', 'It lifts you 130 metres, then hurls you forward'] },
   { k: 'sling', lv: 11, name: 'Slingshot', d: ['Flap out of a dive to shoot forward', 'Go further, and tip every bin you clip'] },
-  { k: 'surf', lv: 14, name: 'Bin surfer', d: ['Fly into a bin and ride it down the street', 'Ride twice as long, and downhill is quicker'] },
-  { k: 'boom', lv: 16, name: 'Big honk', d: ['Hold Honk, and bins around you fall over', 'Wider, and it throws you into the sky'] },
+  { k: 'surf', lv: 14, name: 'Bin surfer', d: ['Dive into a bin and ride it for 5 seconds. Each one you hit adds 1', 'Ride for 10 seconds, and quicker downhill'] },
+  { k: 'boom', lv: 16, name: 'Big honk', d: ['Hold Honk, and every bin within 11 metres falls over', 'Reaches 19 metres, and throws you into the sky'] },
   { k: 'skim', lv: 18, name: 'River skimmer', d: ['Fly low over water to race along it', 'Prawns jump into your beak as you go'] },
   { k: 'swoop', lv: 20, name: 'Swooping season', d: ['Hold Dive over someone\'s lunch to snatch it', 'Keep holding to swoop the next two as well'] },
-  { k: 'nose', lv: 23, name: 'Nose for it', d: ['Your honk lights up golden chips and junk nearby', 'Sniffs out twice as far, and new places too'] },
-  { k: 'flock', lv: 26, name: 'Flock boss', d: ['Two ibises join you. Honk, and mates tip 2 bins', 'Honk, and your mates tip 5 bins'] },
+  { k: 'nose', lv: 23, name: 'Nose for it', d: ['Your honk lights up golden chips and junk within 450 metres', 'Sniffs out 900 metres, and new places too'] },
+  { k: 'flock', lv: 26, name: 'Flock boss', d: ['Two ibises join you. Honk, and your mates tip 2 bins', 'Honk, and your mates tip 5 bins'] },
   { k: 'gust', lv: 29, name: 'Leaf blower rider', d: ['Bazza\'s blower shoots you skyward instead', 'And he drops his lunch every time'] },
-  { k: 'night', lv: 32, name: 'Night shift', d: ['After dark, the Ruckus bar only fills if your trial needs a chase', 'After dark, bins tip as you walk past'] },
+  { k: 'night', lv: 32, name: 'Night shift', d: ['After dark, only a honk or a trial fills the Ruckus bar', 'After dark, bins tip as you walk past'] },
   { k: 'kite', lv: 35, name: 'Kite', d: ['Glide for ages, hardly sinking', 'Glide forever, and faster'] },
   // past 40: one for each place you can find yourself. How they work is in tricks.js
-  { k: 'hitch', lv: 41, name: 'Hitchhiker', d: ['Dive on to a car, ute or bus and ride on the roof', 'Tap Wheel up there and you do the driving'] },
-  { k: 'bomb', lv: 43, name: 'Bomb dive', d: ['Dive into a pool or the river and shoot sky-high', 'The wave knocks over every bin nearby'] },
+  { k: 'hitch', lv: 41, name: 'Hitchhiker', d: ['Dive on to a car, ute or bus and ride on the roof', 'Tap Wheel up there and drive it for 25 seconds'] },
+  { k: 'bomb', lv: 43, name: 'Bomb dive', d: ['Dive into a pool or the river and shoot sky-high', 'The wave knocks over every bin within 30 metres'] },
   { k: 'bowl', lv: 46, name: 'Bin bowling', d: ['Kick a tipped bin and it bowls over the next ones', 'It rolls twice as far and goes looking for more'] },
-  { k: 'possum', lv: 48, name: 'Possum noises', d: ['Stomp on a roof and they run out with their dinner', 'The whole street comes, and brings the bins out'] },
+  { k: 'possum', lv: 48, name: 'Possum noises', d: ['Stomp on a roof and up to 3 people run out with dinner', 'Up to 6 come out, and they put the bins out too'] },
   { k: 'shark', lv: 51, name: 'Bull shark', d: ['Afloat, hold Shark. The whole bank drops its lunch', 'Swim faster, and Flap leaps you out of the water'] },
   { k: 'toll', lv: 53, name: 'Toll booth', d: ['Stand on a road and hold Toll. Drivers pay in food', 'Twice the traffic, and buses pay double'] },
   { k: 'gnome', lv: 56, name: 'Garden gnome', d: ['Stand still and hold Pose. Council walks right past', 'People stop for a photo and leave you their lunch'] },
@@ -63,11 +63,11 @@ export const STATUE = [[45, 'Council wants to build a statue of you'], [49, 'The
 // What crumbs buy. The nest gets bigger where you can see it, and every step does something.
 export const NESTS = [
   { name: 'A pile of sticks', d: '' },
-  { name: 'Milk crate lounge', cost: 6000, d: 'A free power-up whenever you land there' },
+  { name: 'Milk crate lounge', cost: 6000, d: 'A free power-up when you land there, every 3 minutes' },
   { name: 'Fairy lights', cost: 15000, d: 'Every power-up lasts half as long again' },
   { name: 'Lookout mast', cost: 30000, d: 'Golden chips and junk within 1 km show on your little map' },
   { name: 'Esky', cost: 55000, d: 'A quarter more crumbs go into your pantry' },
-  { name: 'Spare room', cost: 90000, d: 'Two ibises move in: combos last longer' },
+  { name: 'Spare room', cost: 90000, d: 'Two ibises move in. Each makes combos last 30% longer' },
   { name: 'Skate ramp', cost: 140000, d: 'Land there, then fly nearly twice as fast for a minute' },
   { name: 'The Bin Mahal', cost: 220000, d: 'Power-ups in the shop are half price. Also, a gold dome' },
 ];
@@ -83,14 +83,14 @@ export const JOBS = {
   magpie: { what: 'magpie', job: 'Swoops Bazza, so he drops the blower for a few seconds', more: 'Two keep him busy most of the time' },
   lorikeet: { what: 'lorikeet', job: 'Leads the way, and you fly faster behind it', more: 'Two make you faster still' },
   pelican: { what: 'pelican', job: 'Picks up the scraps you leave behind, for your pantry', more: 'Two clear a street in no time' },
-  kookaburra: { what: 'kookaburra', job: 'Laughs and points when there is treasure nearby', more: 'Two spot twice as often' },
+  kookaburra: { what: 'kookaburra', job: 'Points out locked bins and ghosts of old Brisbane', more: 'Two spot twice as often' },
   pigeon: { what: 'pigeon', job: 'Brings you a power-up every couple of minutes', more: '' },
-  ibis: { what: 'ibis', job: 'Eats beside you, so your combos last longer', more: 'More ibises, longer combos' },
+  ibis: { what: 'ibis', job: 'Eats beside you, so your combos last 30% longer', more: 'More ibises, longer combos' },
 };
 // the ones the locals give you
 export const HATINFO = {
-  cap: ['Servo cap', '10% more crumbs'], snorkel: ['Snorkel', 'Swim as fast as you run'], helmet: ['Magpie helmet', 'Dive bombs tip every bin close by'],
-  bucket: ['Bucket hat', 'The Ruckus bar fills half as fast'], cone: ['Witch\'s hat', 'The leaf blower barely moves you'], crown: ['Bottle-top crown', '25% more crumbs'],
+  cap: ['Servo cap', 'Pies and snags are worth double'], snorkel: ['Snorkel', 'Swim as fast as you run, and a third faster as a shark'], helmet: ['Magpie helmet', 'Dive bombs tip every bin within 9 metres. One more feather in fights'],
+  bucket: ['Bucket hat', 'Taking lunches makes no ruckus'], cone: ['Witch\'s hat', 'Cars stop, magpies let you be, and a blower barely moves you'], crown: ['Bottle-top crown', '25% more crumbs'],
   fringe: ['Emo fringe', 'Stand still and sulk, and the Ruckus bar drops fast'],
 };
 
@@ -172,32 +172,32 @@ export const TIERS = [{ name: 'Tip find', css: '#b8b0a6' }, { name: 'Op shop', c
 // Each piece does something no skill, talent, power-up or quest hat does. on: worn on the head or the back. use: a skill on a button, ready again after cd seconds; fight: it works in a fight too.
 export const GEAR = {
   hard: { set: 'smoko', on: 'head', t: 1, name: 'Hard hat', d: 'Knocks can\'t topple you, and spill half as much' },
-  belt: { set: 'smoko', on: 'back', t: 2, name: 'Tool belt', d: 'Your guards defend as if they were one level higher' },
+  belt: { set: 'smoko', on: 'back', t: 2, name: 'Tool belt', d: 'In a raid, your guards fight as if one level higher' },
   terry: { set: 'beach', on: 'head', t: 1, name: 'Terry towelling hat', d: 'Hail can\'t hurt you, and lightning hurls you across town' },
-  board: { set: 'beach', on: 'back', t: 2, name: 'Boogie board', d: 'Slide: ride anywhere, even over the river', use: 'Slide', cd: 40 },
+  board: { set: 'beach', on: 'back', t: 2, name: 'Boogie board', d: 'Slide: ride anywhere for 9 seconds, even over the river', use: 'Slide', cd: 40 },
   gear: { set: 'footy', on: 'head', t: 1, name: 'Footy headgear', d: 'The first hit on you in a fight doesn\'t count' },
-  scarf: { set: 'footy', on: 'back', t: 2, name: 'Footy scarf', d: 'Peck just before a boss hits you to win back a feather' },
+  scarf: { set: 'footy', on: 'back', t: 2, name: 'Footy scarf', d: 'Every time you peck just before a hit, you win back a feather' },
   fasc: { set: 'picnic', on: 'head', t: 2, name: 'Race day fascinator', d: 'Every power-up you find brings a second one' },
-  rug: { set: 'picnic', on: 'back', t: 3, name: 'Picnic rug', d: 'Picnic: puts out food, or wins back 2 feathers in a fight', use: 'Picnic', cd: 180, fight: 1 },
+  rug: { set: 'picnic', on: 'back', t: 3, name: 'Picnic rug', d: 'Picnic: puts out 16 snacks, or wins back 2 feathers in a fight', use: 'Picnic', cd: 180, fight: 1 },
   visor: { set: 'servo', on: 'head', t: 2, name: 'Servo visor', d: 'Rare birds turn up twice as often' },
-  slush: { set: 'servo', on: 'back', t: 3, name: 'Slushie machine', d: 'Freeze: stops people, cars and bosses dead', use: 'Freeze', cd: 120, fight: 1 },
+  slush: { set: 'servo', on: 'back', t: 3, name: 'Slushie machine', d: 'Freeze: stops people and cars for 7 seconds, bosses for 3', use: 'Freeze', cd: 120, fight: 1 },
   lid: { set: 'yard', on: 'head', t: 3, name: 'Golden lid', d: 'One bin in eight bursts, with 12 extra scraps to eat' },
-  hoist: { set: 'yard', on: 'back', t: 4, name: 'Clothesline', d: 'Spin: flings you up with nearby food, or whacks a boss', use: 'Spin', cd: 60, fight: 1 },
+  hoist: { set: 'yard', on: 'back', t: 4, name: 'Clothesline', d: 'Spin: flings you up with food from 40 metres, or whacks a boss', use: 'Spin', cd: 60, fight: 1 },
   // only off the giant pelican
   twig: { set: 'tall', on: 'head', t: 4, name: 'Crown of sticks', d: 'Tap Honk at the start of a fight to rain bins on the boss' },
-  bucket2: { set: 'tall', on: 'back', t: 4, name: 'Bucket of prawns', d: 'Airlift: a pelican flies you off at speed, or flattens a boss', use: 'Airlift', cd: 150, fight: 1 },
+  bucket2: { set: 'tall', on: 'back', t: 4, name: 'Bucket of prawns', d: 'Airlift: a pelican flies you for 9 seconds, or flattens a boss', use: 'Airlift', cd: 150, fight: 1 },
   // only in the big bin under the mall
   shades: { set: 'late', on: 'head', t: 3, name: 'Security sunnies', d: 'You see what a boss is about to do next' },
   box: { set: 'late', on: 'back', t: 4, name: 'Lost property box', d: 'Rummage: a random back piece\'s power, owned or not', use: 'Rummage', cd: 90, fight: 1 },
   // only in locked bins
   beanie: { set: 'sneak', on: 'head', t: 2, name: 'Burglar\'s beanie', d: 'Locked bins within 1 km show on your little map' },
-  bag: { set: 'sneak', on: 'back', t: 3, name: 'Swag bag', d: 'A better chance of finding gear in every locked bin' },
+  bag: { set: 'sneak', on: 'back', t: 3, name: 'Swag bag', d: 'Two goes at finding gear in a locked bin, or double crumbs' },
 };
 export const SETS = {
-  smoko: { name: 'Smoko', d: 'Your guards never lose a defence level when they hold off a raid' }, beach: { name: 'Beach', d: 'In a storm, the slide is always ready' }, footy: { name: 'Footy', d: 'Your honk is ready twice as fast in a fight' },
-  picnic: { name: 'Picnic', d: 'Picnic also gives a power-up, or a third feather in a fight' }, servo: { name: 'Servo', d: 'Freeze lasts longer, and people drop their lunch' }, yard: { name: 'Backyard', d: 'After a Spin, your next bin always bursts with extra scraps' },
+  smoko: { name: 'Smoko', d: 'Your guards never get hurt when they hold off a raid' }, beach: { name: 'Beach', d: 'In a storm, the slide is always ready' }, footy: { name: 'Footy', d: 'Your honk is ready twice as fast in a fight' },
+  picnic: { name: 'Picnic', d: 'Picnic also gives a power-up, or a third feather in a fight' }, servo: { name: 'Servo', d: 'Freeze lasts 12 seconds, and people drop their lunch' }, yard: { name: 'Backyard', d: 'After a Spin, your next bin always bursts with extra scraps' },
   tall: { name: 'Tall Story', d: 'Airlift is ready again twice as soon' },
-  late: { name: 'After Hours', d: 'Rummage is ready again twice as soon' },
+  late: { name: 'After Hours', d: 'Rummage pulls out two things at once' },
   sneak: { name: 'Sneaky', d: 'Locks never jam, and picking them makes no noise' },
 };
 // kind: what it looks like. g: whose speed it fights at. seq: its moves against you at first, then for tougher fights, then the second half of those.
