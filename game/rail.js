@@ -145,7 +145,7 @@ export function makeRail(D, city, scene, U, NOISE, o = {}) {
   // a bird on the roof goes exactly where its bit of roof goes
   E.local = (c, P) => { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), dx = P.x - c.x, dz = P.z - c.z; return { f: dx * s + dz * k, l: dx * k - dz * s, h: P.y - c.y + Math.sin(c.tilt) * (dx * s + dz * k), yaw: c.yaw }; };
   E.carry = (c, q, P) => { const s = Math.sin(c.yaw), k = Math.cos(c.yaw); P.x = c.x + q.f * s + q.l * k; P.z = c.z + q.f * k - q.l * s; P.y = c.y + q.h - Math.sin(c.tilt) * q.f; };
-  // how far a carriage has until something low: a tunnel or a building over the line
-  E.low = c => { const r = c.t.r; for (let d = 0; d < 60; d += 4) { const s = c.s + d; if (r.tun.some(([u, v]) => s > u - 5 && s < v)) return d; spot(r, Math.min(r.L, s), a); if (city.top(a[0], a[2]) > a[1] + RH + .6 && d > 2) return d; } return 99; };
+  // how far a carriage has until something low: a tunnel or a building over the line. The hall at Central is high enough to ride into
+  E.low = c => { const r = c.t.r; for (let d = 0; d < 60; d += 4) { const s = c.s + d; if (r.tun.some(([u, v]) => s > u - 5 && s < v)) return d; spot(r, Math.min(r.L, s), a); if (d > 2 && city.top(a[0], a[2]) > a[1] + RH + .6 && city.blocked(a[0], a[2], a[1] + RH + .6)) return d; } return 99; };
   return E;
 }

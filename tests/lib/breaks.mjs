@@ -48,4 +48,6 @@ export const BREAKS = [
   { id: 'tin-hat', what: 'the camera ends up inside a shop awning', by: ['from inside the tin'], swap: [['game.js', 'city.awnLow(cx, cz, P.y) + .45', '1e9']] },
   { id: 'beaks-corner', what: 'Hungry Beak\'s goes back to the wrong corner', by: ['on the Uptown corner'], swap: [['old.js', 'x: 119.8, z: -408.1', 'x: 144.2, z: -429.4']] },
   { id: 'beaks-awning', what: 'the map hangs its own awnings through Hungry Beak\'s', by: ['land on its awning'], swap: [['city.js', '|| city.bare?.(mx, mz)', '']] },
+  { id: 'central-blocks', what: 'the map puts its plain blocks back over Central Station', by: ['the plain blocks are gone'], swap: [['game.js', 'trimCentral(k, ', '((a, b) => b)(k, ']] },
+  { id: 'central-shut', what: 'the way from Ann Street to the trains is walled up', by: ['you can walk in under the clock'], swap: [['central.js', 'solid(rect([-W, SOUTH, W, BK]), LIDT, 5.4)', 'solid(rect([-W, SOUTH, W, BK]), LIDT)']] },
 ];
